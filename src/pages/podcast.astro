@@ -1,28 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import { AGENTIC_EPISODES_URL, fetchAgenticThinkingEpisodes } from '../lib/agenticThinkingEpisodes';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-// Agentic Thinking episodes (fetched at build time via internal API page)
-type AgenticEpisode = {
-  url: string;
-  episodeNumber: number;
-  title: string;
-  meta: string;
-};
-
-let agenticEpisodes: AgenticEpisode[] = [];
-try {
-  const agenticRes = await fetch(`${base}/api/agentic-thinking-episodes.json`);
-  if (agenticRes.ok) {
-    const data = await agenticRes.json();
-    agenticEpisodes = (data?.episodes ?? []) as AgenticEpisode[];
-  }
-} catch {
-  // swallow; page should still render if upstream fetch fails
-  agenticEpisodes = [];
-}
+// Agentic Thinking episodes, read from the agenticthinking.show RSS feed at
+// build time. A small client script below refreshes the list from the same
+// feed (CORS allows it) so new episodes show up between site deploys.
+const agenticEpisodes = await fetchAgenticThinkingEpisodes();
 
 // Get all podcast episodes
 const allPosts = await getCollection('blog');
@@ -214,33 +200,30 @@ const podcastPosts = allPosts
   <section class="mb-12">
     <h2 class="text-2xl font-semibold text-neutral-900 mb-2">Agentic Thinking Episodes</h2>
     <p class="text-neutral-600 mb-6">
-      Latest episodes pulled directly from <a class="text-blue-600 hover:underline" href="https://agenticthinking.show/episodes/" target="_blank" rel="noopener noreferrer">agenticthinking.show</a>.
+      Latest episodes pulled directly from <a class="text-blue-600 hover:underline" href="https://agenticthinking.show/episodes/" target="_blank" rel="noopener noreferrer">agenticthinking.show</a> via its RSS feed.
     </p>
 
-    {agenticEpisodes.length > 0 ? (
-      <div class="space-y-4">
-        {agenticEpisodes.map(ep => (
-          <a href={ep.url} class="block group" target="_blank" rel="noopener noreferrer">
-            <div class="flex items-baseline gap-3 py-2 border-b border-neutral-200 group-hover:border-neutral-400 transition-colors">
-              <span class="text-sm font-medium text-neutral-400 whitespace-nowrap">
-                Ep. {ep.episodeNumber}
-              </span>
-              <span class="text-neutral-900 group-hover:text-blue-600 transition-colors font-medium">
-                {ep.title}
-              </span>
-              <span class="text-sm text-neutral-400 whitespace-nowrap ml-auto">
-                {ep.meta}
-              </span>
-            </div>
-          </a>
-        ))}
-      </div>
-    ) : (
-      <p class="text-neutral-500">
-        Episodes are temporarily unavailable. You can still browse them on{' '}
-        <a class="text-blue-600 hover:underline" href="https://agenticthinking.show/episodes/" target="_blank" rel="noopener noreferrer">agenticthinking.show</a>.
-      </p>
-    )}
+    <div id="agentic-episodes" class="space-y-4" hidden={agenticEpisodes.length === 0}>
+      {agenticEpisodes.map(ep => (
+        <a href={ep.url} class="block group" target="_blank" rel="noopener noreferrer">
+          <div class="flex items-baseline gap-3 py-2 border-b border-neutral-200 group-hover:border-neutral-400 transition-colors">
+            <span class="text-sm font-medium text-neutral-400 whitespace-nowrap">
+              Ep. {ep.episodeNumber}
+            </span>
+            <span class="text-neutral-900 group-hover:text-blue-600 transition-colors font-medium">
+              {ep.title}
+            </span>
+            <span class="text-sm text-neutral-400 whitespace-nowrap ml-auto">
+              {ep.meta}
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <p id="agentic-episodes-empty" class="text-neutral-500" hidden={agenticEpisodes.length > 0}>
+      Episodes are temporarily unavailable. You can still browse them on{' '}
+      <a class="text-blue-600 hover:underline" href={AGENTIC_EPISODES_URL} target="_blank" rel="noopener noreferrer">agenticthinking.show</a>.
+    </p>
   </section>
 
   <section class="mb-12">
@@ -280,6 +263,51 @@ const podcastPosts = allPosts
       <p class="text-neutral-500">No episodes found.</p>
     )}
   </section>
-</BaseLayout>
 
+  <script>
+    import { AGENTIC_RSS_URL, parseAgenticRss, type AgenticEpisode } from '../lib/agenticThinkingEpisodes';
+
+    // Refresh the build-time list from the live RSS feed so new episodes
+    // appear without waiting for a powerbi.tips redeploy.
+    const list = document.getElementById('agentic-episodes');
+    const empty = document.getElementById('agentic-episodes-empty');
+
+    function row(ep: AgenticEpisode) {
+      const a = document.createElement('a');
+      a.href = ep.url;
+      a.className = 'block group';
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      const div = document.createElement('div');
+      div.className = 'flex items-baseline gap-3 py-2 border-b border-neutral-200 group-hover:border-neutral-400 transition-colors';
+      const parts: [string, string][] = [
+        ['text-sm font-medium text-neutral-400 whitespace-nowrap', `Ep. ${ep.episodeNumber}`],
+        ['text-neutral-900 group-hover:text-blue-600 transition-colors font-medium', ep.title],
+        ['text-sm text-neutral-400 whitespace-nowrap ml-auto', ep.meta],
+      ];
+      for (const [cls, text] of parts) {
+        const span = document.createElement('span');
+        span.className = cls;
+        span.textContent = text;
+        div.appendChild(span);
+      }
+      a.appendChild(div);
+      return a;
+    }
+
+    if (list && empty) {
+      fetch(AGENTIC_RSS_URL)
+        .then((res) => (res.ok ? res.text() : Promise.reject(res.status)))
+        .then((xml) => {
+          const episodes = parseAgenticRss(xml);
+          if (episodes.length === 0) return;
+          list.replaceChildren(...episodes.map(row));
+          list.hidden = false;
+          empty.hidden = true;
+        })
+        .catch(() => {
+          // Keep the build-time list (or the fallback message).
+        });
+    }
+  </script>
 </BaseLayout>

@@ -5,34 +5,56 @@ export type AgenticEpisode = {
   meta: string; // e.g. "46:51 · power bi, microsoft fabric, data platform"
 };
 
+export const AGENTIC_SITE = 'https://agenticthinking.show';
+export const AGENTIC_RSS_URL = `${AGENTIC_SITE}/rss.xml`;
+export const AGENTIC_EPISODES_URL = `${AGENTIC_SITE}/episodes/`;
+
 function decodeEntities(s: string) {
   return s
-    .replaceAll('&amp;', '&')
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
     .replaceAll('&quot;', '"')
     .replaceAll('&#39;', "'")
+    .replaceAll('&apos;', "'")
     .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>');
+    .replaceAll('&gt;', '>')
+    .replaceAll('&amp;', '&');
+}
+
+function tag(block: string, name: string): string | undefined {
+  const m = block.match(new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`));
+  return m ? decodeEntities(m[1]!).trim() : undefined;
 }
 
 /**
- * Fetches episode list from https://agenticthinking.show/episodes/ and parses the HTML.
- *
- * We intentionally keep the parsing limited to the <div class="ep-list"> section
- * to avoid scanning the entire page.
+ * Parses the agenticthinking.show RSS feed. Pure string parsing so the same
+ * code runs at build time (Node) and in the browser.
  */
-export async function fetchAgenticThinkingEpisodes(): Promise<AgenticEpisode[]> {
-  const res = await fetch('https://agenticthinking.show/episodes/', {
-    headers: {
-      'user-agent': 'powerbi.tips build (agentic-thinking episodes fetch)',
-    },
-  });
+export function parseAgenticRss(xml: string): AgenticEpisode[] {
+  const episodes: AgenticEpisode[] = [];
+  for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const item = m[1]!;
+    const url = tag(item, 'link');
+    const rawTitle = tag(item, 'itunes:title') ?? tag(item, 'title') ?? '';
+    const numFromTag = Number.parseInt(tag(item, 'itunes:episode') ?? '', 10);
+    const numFromTitle = Number.parseInt(rawTitle.match(/Ep\.?\s*(\d+)/i)?.[1] ?? '', 10);
+    const episodeNumber = Number.isFinite(numFromTag) ? numFromTag : numFromTitle;
+    if (!url || !Number.isFinite(episodeNumber)) continue;
 
-  if (!res.ok) {
-    throw new Error(`Agentic Thinking episodes fetch failed: ${res.status}`);
+    const title = rawTitle.replace(/^Ep\.?\s*\d+\s*[:·-]\s*/i, '').trim();
+    const duration = tag(item, 'itunes:duration');
+    const tags = [...item.matchAll(/<category>([\s\S]*?)<\/category>/g)]
+      .map((c) => decodeEntities(c[1]!).trim())
+      .slice(0, 3);
+    const meta = [duration, tags.join(', ')].filter(Boolean).join(' · ');
+
+    episodes.push({ url, episodeNumber, title, meta });
   }
+  episodes.sort((a, b) => b.episodeNumber - a.episodeNumber);
+  return episodes;
+}
 
-  const html = await res.text();
-
+/** Fallback: scrape the /episodes/ HTML list (used if the RSS feed is unavailable). */
+export function parseAgenticEpisodesHtml(html: string): AgenticEpisode[] {
   const start = html.indexOf('<div class="ep-list">');
   if (start < 0) return [];
 
@@ -43,25 +65,43 @@ export async function fetchAgenticThinkingEpisodes(): Promise<AgenticEpisode[]> 
     /<a href="([^"]+)" class="ep-row">\s*<span class="ep-row__n">(\d+)<\/span>\s*<span><div class="ep-row__title">([^<]+)<\/div><div class="ep-row__meta">([\s\S]*?)<\/div><\/span>/g;
 
   const episodes: AgenticEpisode[] = [];
-  let m: RegExpExecArray | null;
-
-  while ((m = re.exec(section)) !== null) {
-    const urlPath = m[1];
-    const episodeNumber = Number.parseInt(m[2]!, 10);
-    const title = decodeEntities(m[3]!).trim();
-    const meta = m[4]!
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-
+  for (const m of section.matchAll(re)) {
     episodes.push({
-      url: `https://agenticthinking.show${urlPath}`,
-      episodeNumber,
-      title,
-      meta,
+      url: `${AGENTIC_SITE}${m[1]}`,
+      episodeNumber: Number.parseInt(m[2]!, 10),
+      title: decodeEntities(m[3]!).trim(),
+      meta: decodeEntities(m[4]!.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim(),
     });
   }
-
   episodes.sort((a, b) => b.episodeNumber - a.episodeNumber);
   return episodes;
+}
+
+const headers = { 'user-agent': 'powerbi.tips build (agentic-thinking episodes fetch)' };
+
+/**
+ * Build-time fetch: RSS feed first, then the /episodes/ HTML as a fallback.
+ * Returns [] (never throws) so the page always renders.
+ */
+export async function fetchAgenticThinkingEpisodes(): Promise<AgenticEpisode[]> {
+  try {
+    const res = await fetch(AGENTIC_RSS_URL, { headers });
+    if (res.ok) {
+      const episodes = parseAgenticRss(await res.text());
+      if (episodes.length) return episodes;
+    } else {
+      console.warn(`[agentic-thinking] RSS fetch ${AGENTIC_RSS_URL} returned ${res.status}; falling back to HTML`);
+    }
+  } catch (err) {
+    console.warn(`[agentic-thinking] RSS fetch failed; falling back to HTML`, err);
+  }
+
+  try {
+    const res = await fetch(AGENTIC_EPISODES_URL, { headers });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return parseAgenticEpisodesHtml(await res.text());
+  } catch (err) {
+    console.warn(`[agentic-thinking] episodes fetch failed`, err);
+    return [];
+  }
 }
