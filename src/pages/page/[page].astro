@@ -39,7 +39,7 @@ const prevUrl = safePage > 1 ? `${base}/page/${safePage - 1}/` : `${base}/`;
 const nextUrl = safePage < totalPages ? `${base}/page/${safePage + 1}/` : null;
 ---
 
-<BaseLayout title={`Posts – Page ${safePage} | PowerBI.tips`} description={`Browse posts – page ${safePage} of ${totalPages}.`}>
+<BaseLayout title={`Posts – Page ${safePage} | PowerBI.tips`} description={`Browse posts – page ${safePage} of ${totalPages}.`} noindex={true}>
   <section class="mb-10">
     <h1 class="text-3xl font-semibold">Posts – Page {safePage}</h1>
     <p class="mt-2 text-neutral-600">Page {safePage} of {totalPages}</p>

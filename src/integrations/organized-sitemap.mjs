@@ -227,6 +227,16 @@ export default function organizedSitemap() {
           return normalized === '404' || normalized === '404.html';
         }
 
+        /**
+         * Search and /page/N/ listings are thin utility pages (noindex).
+         * Keep them out of the sitemap.
+         * @param {string} path
+         */
+        function isNoindexListingPath(path) {
+          const normalized = String(path || '').replace(/^\//, '').replace(/\/+$/, '');
+          return normalized === 'search' || /^page\/\d+$/.test(normalized);
+        }
+
         /** @param {string} path */
         function isRedirectPath(path) {
           const normalized = String(path || '').replace(/^\//, '');
@@ -241,7 +251,7 @@ export default function organizedSitemap() {
           const path = page.pathname;
 
           // Keep /404/ as a real error page; never list it for crawlers.
-          if (isNotFoundPath(path) || isRedirectPath(path)) continue;
+          if (isNotFoundPath(path) || isRedirectPath(path) || isNoindexListingPath(path)) continue;
 
           const fullUrl = { loc: new URL(path || '.', siteUrl).toString(), lastmod: lastmodFor(path || '/') };
 
