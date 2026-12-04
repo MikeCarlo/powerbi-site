@@ -31,6 +31,10 @@ A visual filter on 2014 would hide 2013. CALCULATE changes the filter context so
 
 It checks that exactly one Year value is in context. If the user has not picked a single year, the variable goes blank and the prior-year measure does not pretend to have an answer.
 
+### How do I turn this into a percent change?
+
+After you have the selected-year value and the prior-year value from the VAR plus CALCULATE pattern, use DIVIDE of the selected year over the prior year to get the percent change. That is the last step in this post's walkthrough.
+
 Related: [Measures – Calculating % Change](/2016/05/02/measures-calculating-change/), [Dynamic Percent Change using DAX](/2016/06/10/dynamic-percent-change-using-dax/), and [Year Over Year Percent Change](/2016/12/05/measures-year-over-year-percent-change/).
 
 Every so often you find a hidden gem, something so valuable, just hiding there in plain sight.  Recently, I found out that I LOVE the using Variables with in a DAX expression.  Ok, brief introduction, I was trying to calculate sales changes between different years.  The data looked similar to the following table:

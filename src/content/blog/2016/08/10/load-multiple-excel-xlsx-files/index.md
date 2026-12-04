@@ -29,6 +29,10 @@ The query reads the folder. A refresh includes the workbooks that are there. A n
 
 Excel.Workbook([Content]) returns the workbook objects (sheets). Expand that, then Table.PromoteHeaders on the sheet table so row 1 becomes column names before you stack the files.
 
+### Is this the same as the Combine Files button?
+
+This 2016 tutorial does the merge by hand: Get Data, Folder, keep Content and Name, add a custom column with Excel.Workbook([Content]), expand the workbook, then Table.PromoteHeaders on the sheet table. Current Power Query also has a Combine Files action on a folder query that does a similar merge. The steps in this post still work if you want to see each transformation.
+
 Previously we've done a tutorial on loading multiple text files within one query. This is nice, however we will also need to import multiple Excel files. First, to understand the procedure of querying multiple excel files you have to understand the basics between the CSV (comma separated values) file and an excel (.xls or .xlsx) file.
 
 ## Understanding CSV vs Excel Files

@@ -1,5 +1,5 @@
 ---
-title: "Import CSV file to Power BI"
+title: "Import a CSV File into Power BI Desktop"
 date: "2016-04-01"
 authors:
   - "Mike Carlo"
@@ -10,9 +10,34 @@ tags:
   - "CSV"
   - "Get Data"
   - "Tutorial"
-excerpt: "Learn how to import CSV files into Power BI Desktop, create tables and charts, and copy visuals to build compelling data visualizations."
+excerpt: "How do I import a CSV file into Power BI Desktop?"
+metaDescription: "How to import a CSV into Power BI Desktop with Get Data, build a table from Category and Sales, then copy the visual and switch one to a stacked column chart."
 featuredImage: "./assets/featured.png"
 ---
+
+## How do I import a CSV file into Power BI Desktop?
+
+**TL;DR.** In Power BI Desktop, open Get Data on the Home ribbon, choose CSV, and connect to the file. Check Category and then Sales to build a table, copy the visual with Ctrl+C and Ctrl+V, and change one copy to a pie chart or a stacked column chart. This walkthrough uses the March 2016 Desktop UI.
+
+### Where is the CSV connector?
+
+On the Home ribbon, click Get Data. In the March 2016 Get Data window used in this post, CSV is the second item in the list on the right. Click Connect, pick the file, and click Open.
+
+### What is in the sample file?
+
+A comma-separated file. The post shows it in Notepad so you can see the commas. After it loads, the columns appear in the Fields pane. The first visual uses Category and Sales.
+
+### How do I build the first visual?
+
+Check the box next to Category, then the box next to Sales. Desktop builds a table with categories in the first column and sales in the second. Open the Visualizations pane to see properties for the selected visual.
+
+### How do I add a second visual without starting over?
+
+Select the visual (look for the slight grey bar at the top), press Ctrl+C, click the white space on the page to deselect it, then press Ctrl+V. Select one visual and pick a new icon, such as pie or stacked column (the post uses the second icon from the left in the top row for stacked column).
+
+### Which Desktop version does this use?
+
+March 2016, version 2.33.4337.281. The Get Data window and some labels may look different in current Desktop. Get Data still loads a CSV file, which current Desktop often lists as Text/CSV.
 
 This post is going to be similar to my previous post about Getting Data. I figure we better cover some of the basics before going crazy with deeper topics.
 

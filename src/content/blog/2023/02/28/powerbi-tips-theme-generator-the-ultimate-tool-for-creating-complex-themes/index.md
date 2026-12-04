@@ -31,6 +31,10 @@ In February 2023 Microsoft released stricter theme validation so uploads must ma
 
 This update added upload of an existing theme, a code editor, icons, and the rest of the Microsoft schema properties. See the walkthroughs below in this post.
 
+### How do I apply the theme in Power BI Desktop?
+
+Download the theme JSON from the PowerBI.tips Theme Generator, then import that file as a report theme in Power BI Desktop. The generator writes the JSON so you do not have to build the file by hand. Saving and reopening a library of themes is a TipsPlus feature, and it is not required to import a single downloaded file.
+
 Related: [Power BI Theme Generator](/power-bi-theme-generator/), [Power BI Themes](/2021/12/22/power-bi-themes/), and [Power BI Layouts Have Evolved: Download PBIR Files from the Gallery](/2026/09/02/power-bi-layouts-pbir-gallery/).
 
 Power BI is a powerful business intelligence tool that helps organizations to gain insights into their data. With its ability to create stunning visualizations, it’s no wonder that it’s become a popular tool among businesses. However, creating the perfect visualization requires more than just dragging and dropping data points onto a canvas. It requires a good understanding of design principles and a keen eye for detail. The time it takes to create a visual can be drastically reduced if a Theme is used.

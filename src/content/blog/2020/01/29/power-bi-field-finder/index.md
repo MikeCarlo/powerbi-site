@@ -31,6 +31,10 @@ Open the PBIT, enter the full path and filename of the PBIX to analyze as the pa
 
 Columns and Measures shows page thumbnails, usage counts per page, and page/report filters. Page Details drills into one page. Click a field or a thumbnail to cross-filter.
 
+### Will Field Finder change my source PBIX?
+
+No. You point the template's parameter at the full path and file name of the PBIX you want to inspect, then load. If you change that source file, save it and refresh Field Finder to see the updates. To inspect a different file, use Transform data, Edit parameters, and enter the new path. The tool is also on GitHub at stephbruno/Power-BI-Field-Finder if you want to see how it works.
+
 Related: [Power BI Bookmarks Tips](https://powerbi.tips/2021/06/22/power-bi-bookmarks-tips/), [Custom Usage Metrics Reporting](https://powerbi.tips/2017/11/24/custom-usage-metrics-reporting/), and [Split an existing Power BI file into a model and report](https://powerbi.tips/2020/06/08/split-an-existing-power-bi-file-into-a-model-and-report/).
 
 If you’re like me, building a data model in Power BI is an iterative process.  Sometimes, you try out different ways of writing measures before you hit on the one that’s right.  You end up with temporary measures that don’t actually end up being used in visuals.  You may also pull in more columns than you might end up needing, just in case.  The final result is your report masterpiece with measures and visuals, there are probably quite a few that you don’t need.  Two problems with this are that having extraneous columns and measures (1) can slow down your model and (2) can make it more difficult to maintain.  You may also want to know where on your report a change to a measure will have an impact. 

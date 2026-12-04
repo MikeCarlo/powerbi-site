@@ -1,6 +1,7 @@
 ---
-title: "HexBin Plot using R"
-excerpt: "Create beautiful hexagonal bin plots in Power BI using R and ggplot2. Visualize data density with heat map style honeycomb patterns."
+title: "Power BI Hexbin Plot with R and ggplot2"
+excerpt: "How do I make a hexbin plot in Power BI with R?"
+metaDescription: "Build a hexbin plot in Power BI with an R visual, the hexbin package, and ggplot2 stat_binhex. The script bins Xvalues and Yvalues and fills from grey to red."
 date: "2016-09-27"
 authors: ["Mike Carlo"]
 categories:
@@ -8,6 +9,30 @@ categories:
 tags: ["R", "Visuals", "ggplot2", "Tutorial"]
 featuredImage: "./assets/featured.png"
 ---
+
+## How do I make a hexbin plot in Power BI with R?
+
+**TL;DR.** Install the hexbin package in R, load the sample CSV into Power BI, add an R visual with Xvalues and Yvalues, and run the ggplot2 script that calls stat_binhex. Change the bins argument to make the honeycomb coarser or finer. The post shows 5, 15, and 30 bins. Microsoft has announced that R visuals in Power BI will retire in May 2027.
+
+### What does a hexbin plot show?
+
+Each hexagon is a count of points plotted in two dimensions, Xvalues on one axis and Yvalues on the other. A scatter plot of the same points makes it hard to see concentration. The hexbin is a heat map of density. In the sample, darker red is a higher concentration of dots.
+
+### Which R packages do I need?
+
+Install the hexbin package in the R console with `install.packages("hexbin")`. The visual script loads ggplot2 and uses `stat_binhex`. You need a local R install for the Desktop R visual, as the post describes.
+
+### How do I load the sample data?
+
+Get Data, Blank Query, then Advanced Editor on the View ribbon, and paste the post's M code. It loads Hexabin-Data.csv with SampleID, Xvalues, and Yvalues. Rename the query to Hexabin Data, then Close and Apply.
+
+### How do I change the number of hexagons?
+
+Edit the `bins` argument in `stat_binhex`. The starting script uses 15. The post also shows 5, which is coarser, and 30, which is finer.
+
+### Are R visuals still supported in Power BI?
+
+This 2016 tutorial still describes the built-in R visual in Desktop, including the enable-scripts prompt. Microsoft has announced that R and Python visuals, including R-powered custom visuals, will retire in May 2027 and will stop rendering in the Power BI service, including reports already published. This post does not cover a replacement visual. Python scripts in Power Query are not part of that retirement, and they are not used here.
 
 Continuing on the theme with R this month, this week's tutorial will be to design a hexagonal bin plot. At first you may say what in the world is a hexagonal bin plot. I'm glad you asked, behold a sweet honey comb of data:
 

@@ -31,6 +31,10 @@ Date Reference, LastYear, ThisYear, then YoY Percent Change. LastYear and ThisYe
 
 No. This post is the year-over-year variation of the earlier month-to-month tutorial. Same idea, different period.
 
+### Do I need a separate date table for this?
+
+Not in this tutorial. The sample adds Year and Month columns on the Data table and uses a Date Reference measure, which is `DATE(2016,12,31)` in the example. A dedicated date table is a later pattern; see Creating a DAX Calendar. The post also notes that if you switch the reference to NOW(), a refresh will pick up the current year.
+
 Related: [Using Variables within DAX](https://powerbi.tips/2017/05/05/using-variables-within-dax/), [Creating A DAX Calendar](https://powerbi.tips/2017/11/01/creating-a-dax-calendar/), and [Measures – Month to Month Percent Change](https://powerbi.tips/2016/07/14/measures-month-to-month-percent-change/).
 
 This tutorial is a variation on the [month to month percent change tutorial](http://powerbi.tips/2016/07/measures-month-to-month-percent-change/).  This specific exploration in year over year performance was born out of reviewing my google analytics information.  The specific analysis question I am trying to answer is, how did this current month of website visitors compare to the same month last year.  For example I want to compare the number of visitors for November 2016 to November 2015.  Did I have more users this year in this month or last year?  What was my percent changed between the two months?

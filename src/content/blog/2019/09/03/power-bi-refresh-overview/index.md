@@ -31,6 +31,10 @@ Personal mode covers most sources with little setup. The non-personal (enterpris
 
 Gateway data-source connection strings must match the PBIX exactly or the dataset will not refresh on that gateway. If the gateway machine is off, refresh stops. You can notify users or groups from the refresh-failure email settings.
 
+### Where do I schedule refresh after the gateway is connected?
+
+After publish, open the dataset in the service, expand Gateway connection, and enable the gateway if it is not on. When every data source on the gateway matches the PBIX connection strings, you can set scheduled refresh on that dataset. This overview is about Import refresh, not DirectQuery or a live connection.
+
 Related: [Power BI Connection Types](https://powerbi.tips/2017/10/16/power-bi-connection-types/), [Power BI Direct Query Composite Models](https://powerbi.tips/2020/12/16/power-bi-direct-query-composite-models-amazing/), and [Power BI datasets: A Method to the Madness](https://powerbi.tips/2019/10/02/power-bi-datasets-a-method-to-the-madness/).
 
 There are different ways you can connect to a multitude of different data sources. I’ve written about the different connection types before and you can find those articles [here](https://powerbi.tips/?s=Power+bi+connection) if you are unfamiliar with what I’m talking about.

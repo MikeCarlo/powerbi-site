@@ -31,6 +31,10 @@ This tutorial works with report usage already in the metrics model — views per
 
 It lives in the Power BI service Usage Metrics report for the workspace. After Save As, the editable copy sits in that same workspace so you can reshape the visuals on top of the existing usage model.
 
+### Will the Save As steps still work on today's Usage Metrics report?
+
+This 2017 tutorial uses Save As on the built-in Usage Metrics report, then clears the ReportGUID report filter so you can see usage across reports in the workspace. You needed edit rights and at least a Pro license, and the built-in report covered the last 90 days. Microsoft has redesigned usage metrics since 2017, so confirm that Save As and the ReportGUID filter still appear in your tenant before you rely on these exact clicks.
+
 Related: [Power BI Refresh Overview](https://powerbi.tips/2019/09/03/power-bi-refresh-overview/), [Power BI datasets: A Method to the Madness](https://powerbi.tips/2019/10/02/power-bi-datasets-a-method-to-the-madness/), and [Power BI Bookmarks Tips](https://powerbi.tips/2021/06/22/power-bi-bookmarks-tips/).
 
 One of the really cool features contained within the PowerBI.com service is the ability to monitor how often your dashboard or report is being viewed.  You’ll find this feature by opening up either a Dashboard or a Report, then clicking the button called **Usage Metrics**.  Clicking this button will generate a custom usage report.  For more details on Report Usage Metrics see [the following article from Microsoft](https://docs.microsoft.com/en-us/power-bi/service-usage-metrics).

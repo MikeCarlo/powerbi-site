@@ -49,6 +49,10 @@ DirectQuery to a Power BI dataset lets you make a model of models. The enterpris
 
 The governed model stays put. You may not have rights to edit it. You DirectQuery it, then add your own data (an Excel file, for example) on top.
 
+### Is a composite model the same as a live connection?
+
+No. A live connection is a thin report on one existing model, with no local tables. A composite model can mix Import and DirectQuery. DirectQuery to a Power BI dataset (now called a semantic model) lets you query the governed model and add your own data, such as an Excel file, without editing the enterprise model.
+
 ## Direct Query for Power BI datasets
 
 Now, lets consider the Enterprise Data model. In the Microsoft documentation this is called the Enterprise Semantic Model. We can think of the Enterprise Semantic Model as storing metadata linking tables of data and storing relationships between tables. Direct Query to PowerBI.com now lets us make models of models.

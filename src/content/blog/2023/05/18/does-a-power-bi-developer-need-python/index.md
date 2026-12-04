@@ -1,6 +1,7 @@
 ---
 title: Does a Power BI developer need Python?
-excerpt: "In this episode of the Explicit Measures Podcast, we discuss the values of adding Python k..."
+excerpt: "Should I learn Python for Power BI development?"
+metaDescription: "Python is not required for Power BI development, but it can help with data prep, visuals, and cloud work. This Explicit Measures episode covers when it helps."
 date: '2023-05-18'
 authors:
 - Mike Carlo
@@ -11,6 +12,30 @@ tags:
 - power-bi
 featuredImage: ./assets/featured.png
 ---
+
+## Should I learn Python for Power BI development?
+
+**TL;DR.** No, you do not have to learn Python to develop in Power BI. The podcast talks through when it helps, and Mike points to two official paths he knew at the time: Python in Power Query, and Python visuals. Seth's point in the episode, which Mike calls a major one, is that more Python work shows up in cloud services. Python visuals in Power BI are scheduled to retire in May 2027. Python scripts in Power Query are not part of that retirement.
+
+### Is Python required for Power BI?
+
+No. The ChatGPT response quoted in the post also says it is not necessary, but it can add flexibility in data manipulation, advanced analytics, custom visuals, and automation. Consider the needs of the project before investing the time.
+
+### How can I use Python inside Power BI?
+
+Mike lists two options he was aware of when this was written: Python in Power Query, and Python for visuals. The post links both to Microsoft Learn.
+
+### What did the hosts think of the ChatGPT answer?
+
+They gave it about 6.5 out of 7. Mike disagreed with a couple of points about how easy it is to integrate Python into Power BI.
+
+### Is this a business skill or a data engineering skill?
+
+That is one of the questions the episode asks, because more organizations are moving to cloud platforms. Seth's point, which Mike calls a major and valid one, is that more of Python is used in cloud services.
+
+### Are Python visuals still supported?
+
+The 2023 post still lists Python visuals as option 2. Microsoft has announced that R and Python visuals will retire in May 2027 and will stop working in published reports, including ones already published. Python scripts used in Power Query to populate tables are not part of that retirement.
 
 In this episode of the [Explicit Measures Podcast](/podcast/), we discuss the values of adding Python knowledge. It is well known that more organizations are moving to cloud platforms. Because of this, we should ask the following questions:
 

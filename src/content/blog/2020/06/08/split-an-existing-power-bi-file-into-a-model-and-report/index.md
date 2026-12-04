@@ -31,6 +31,10 @@ No — it copies the file into `_model` and `_report` versions, then alters thos
 
 Yes. Publish the `_model` file first. Open `_report`, discard the broken connection if prompted, then Get Data → Power BI datasets and pick the published model. Publish the thin report when visuals come back.
 
+### Can I split a file without running the script?
+
+This post uses a community script that copies the PBIX into `_model` and `_report` versions, then edits those copies. It is not a Microsoft-supported feature, and there is no split button in the walkthrough. If you only need a shared model going forward, you can also publish a model-only PBIX and connect a new thin report, as in the datasets post. That does not split an existing file in place the way this script does.
+
 Related: [Power BI datasets: A Method to the Madness](https://powerbi.tips/2019/10/02/power-bi-datasets-a-method-to-the-madness/), [Power BI Direct Query Composite Models](https://powerbi.tips/2020/12/16/power-bi-direct-query-composite-models-amazing/), and [Power BI Refresh Overview](https://powerbi.tips/2019/09/03/power-bi-refresh-overview/).
 
 Shared datasets are a great way to share data models across the organization. This enables users to maintain one source of the truth and increase efficiency. However, models should be built separate to reports. Meaning it can be difficult to transform an existing report into a shared dataset.

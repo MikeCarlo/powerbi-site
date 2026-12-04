@@ -37,6 +37,10 @@ Yes. Use it as-is, swap visuals, adjust the theme, or rebuild around your own da
 
 The old library was report templates with placements prepared. The gallery is the dedicated place to discover and download ready-to-use PBIR report designs.
 
+### How do I open a downloaded layout in Power BI Desktop?
+
+Download the PBIR from the PowerBI.tips Layouts Gallery, then open that project in Power BI Desktop. Replace the sample visuals with your data, or adjust the theme, and use the file as a starting point rather than a blank canvas.
+
 Related: [Power BI Theme Generator](https://powerbi.tips/power-bi-theme-generator/), [Power Designer](https://powerbi.tips/power-designer/), and [Power BI Themes](https://powerbi.tips/2021/12/22/power-bi-themes/).
 
 ## A New Home for Power BI Layouts

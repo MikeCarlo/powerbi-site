@@ -31,6 +31,10 @@ When you already have an SSAS model (Multidimensional, Azure Tabular, or on-prem
 
 Relationships view is gone from the left nav. Power BI assumes the mashup already lives in the source, so you do not get the same local model work you get with Import.
 
+### Is Live Connection the same as DirectQuery?
+
+No. DirectQuery leaves the data in a source and queries it as you interact with visuals. A live connection points the report at an existing SSAS model or a model in the Power BI service, and local data prep in Desktop is off. The post treats them as two different connection types.
+
 Related: [Power BI Connections: Import](/2017/11/16/power-bi-connections-import/), [Power BI Connections: Direct Query](/2017/12/29/power-bi-connections-direct-query/), and [Power BI Direct Query Composite Models](/2020/12/16/power-bi-direct-query-composite-models-amazing/).
 
 ### Get Data – Power BI Connection Types: An Introduction

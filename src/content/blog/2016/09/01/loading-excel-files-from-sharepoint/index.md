@@ -29,6 +29,10 @@ Click Edit, find the file, use the double-down arrows to open the workbook, then
 
 SharePoint can sit behind Power BI service refresh when you already have SharePoint O365 in the company. Adapt the steps to your site's auth and libraries.
 
+### What if my site has more than one document library?
+
+The SharePoint Folder connector lists files from the site, and each document library shows up as a different folder path. In the post, the library is SampleDocs and the file is SampleData. Filter to the library and file you want, then expand the workbook and pick the table or sheet (the sample uses a table named MyDataTable).
+
 Related: [Load Multiple Excel (xls or xlsx) Files](https://powerbi.tips/2016/08/10/load-multiple-excel-xlsx-files/), [Loading Data From Folder](https://powerbi.tips/2016/06/16/loading-data-from-folder/), and [Using Parameters to Enable Sharing](https://powerbi.tips/2017/03/21/using-parameters-to-enable-sharing/).
 
 This is a quick tutorial on how to load Excel files from a SharePoint page. SharePoint is a nice landing place for your data because it can be connected to the PowerBI.com service and thus can be used to schedule refreshes of data within your company (if you already have a SharePoint O365 account).

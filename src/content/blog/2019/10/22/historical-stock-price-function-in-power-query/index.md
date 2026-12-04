@@ -31,6 +31,10 @@ Yes, after you move the symbol into `Web.Contents` RelativePath (service blocks 
 
 This tutorial refreshes a cloud Web source with RelativePath and Skip connection test. It does not set up an on-premises gateway. For on-prem gateway rules, see the refresh overview linked below.
 
+### How do I get prices for more than one symbol?
+
+After you convert the query to a function (right-click the query, Make Function), add that function to a list of stock symbols with Invoke Custom Function on the Add Column ribbon. It returns a table per row. Replace errors with null before you expand, or a bad symbol can break the query.
+
 Related: [Load Multiple Excel (xls or xlsx) Files](https://powerbi.tips/2016/08/10/load-multiple-excel-xlsx-files/), [Power BI Refresh Overview](https://powerbi.tips/2019/09/03/power-bi-refresh-overview/), and [Power BI Connection Types](https://powerbi.tips/2017/10/16/power-bi-connection-types/).
 
 This post will walk through how to pull daily stock price from Yahoo! Finance, then transform the data using a technique called a query branch. It will be completed all in the Power Query Editor. We will convert this to a function to reuse on any stock we want.

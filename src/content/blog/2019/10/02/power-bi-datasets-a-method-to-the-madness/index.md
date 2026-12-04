@@ -31,6 +31,10 @@ Keep model edits in the original model PBIX (the Sales-Model style file). Thin r
 
 Get Data → Power BI datasets, pick a dataset you can edit, and Desktop attaches as a live connection — same idea as live SSAS, without standing up your own Analysis Services server.
 
+### Is a Power BI dataset the same as a semantic model?
+
+Yes. This 2019 post uses the name dataset for the shared model object in the service. Microsoft later renamed that object to a semantic model. The pattern is the same: publish a model-only PBIX (the post uses a Sales-Model style name), then connect thin reports live. In current Desktop the connector may be labeled Power BI semantic models instead of Power BI datasets.
+
 Related: [Split an existing Power BI file into a model and report](https://powerbi.tips/2020/06/08/split-an-existing-power-bi-file-into-a-model-and-report/), [Power BI Refresh Overview](https://powerbi.tips/2019/09/03/power-bi-refresh-overview/), and [Power BI Connection Types](https://powerbi.tips/2017/10/16/power-bi-connection-types/).
 
 As report authors we sometimes get caught up in how easy it is to create a report and provide value to the business. Each report is an opportunity to make a big contribution to the organization. Power BI makes it easier than ever to turn many of those reports around quickly. This is a good thing of course. But, sometimes we can get caught up in the madness of turning out another report with only a flash of recall that we could have used the same or similar model done in a different report. The internal monologue kicks in.

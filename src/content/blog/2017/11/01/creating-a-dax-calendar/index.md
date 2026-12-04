@@ -31,6 +31,10 @@ Only when the report refreshes. If you use NOW() for a rolling window, schedule 
 
 Yes. Later examples in this post add day/week/month/year index columns and a startOfWeek variable for week alignment.
 
+### How do I make this a fiscal-year calendar?
+
+This tutorial builds a calendar-year table. `CALENDAR` uses the start and end dates you pass in, and `CALENDARAUTO()` in the post has no fiscal year-end month, so it returns full January to December years that contain dates already in the model. Current DAX lets you pass a fiscal year-end month to `CALENDARAUTO`, for example `CALENDARAUTO(6)` if the fiscal year ends in June, so the auto range follows those fiscal years. You can also set `CALENDAR` start and end with `DATE()` to a fiscal range. Fiscal year and fiscal month columns are not in this post; you would add those yourself.
+
 Related: [Using Variables within DAX](https://powerbi.tips/2017/05/05/using-variables-within-dax/), [Measures – Year Over Year Percent Change](https://powerbi.tips/2016/12/05/measures-year-over-year-percent-change/), and [Power BI Connection Types](https://powerbi.tips/2017/10/16/power-bi-connection-types/).
 
 There are many cases when you will need to create a date table within Power BI desktop.  This could be as simple as creating a master date table or more complex such as creating a monthly or weekly index number tied to a date.  To create a date table there are two methods for creating a date table.  Method one, create the table directly in the Power BI Desktop, or method two load the date table from the data source.

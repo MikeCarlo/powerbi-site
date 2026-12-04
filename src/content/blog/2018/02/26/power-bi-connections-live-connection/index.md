@@ -1,6 +1,7 @@
 ---
-title: "Power BI Connections: Live Connection"
-excerpt: "Of all the connection types, I’ve always gravitated towards this one. I imagine it is because I come from the database developer side of things. I’m a..."
+title: "What Is a Live Connection in Power BI?"
+excerpt: "What is a live connection in Power BI?"
+metaDescription: "A Power BI live connection points a report at an existing Analysis Services or Power BI model. This 2018 article covers the central-model tradeoffs and limits."
 date: "2018-02-26"
 authors:
   - "Seth Bauer"
@@ -10,6 +11,30 @@ tags:
   - "power-bi"
 featuredImage: "./assets/featured.png"
 ---
+
+## What is a live connection in Power BI?
+
+**TL;DR.** A live connection uses an existing model, either Analysis Services (on-premises or Azure, as written in 2018) or a model already in the Power BI service, so many reports can share one version of the numbers. In a pure live connection, Power Query and local calculated tables are off. Report-level measures were allowed starting in the May 2017 Desktop release. Composite models, and the later "semantic model" name, are not covered here.
+
+### What can I connect to live?
+
+An Analysis Services model (the post focuses on Tabular, on-premises or in Azure) or a model already in the Power BI service. The post notes that the Power BI Service connector, first previewed in April 2017 and released to GA in August 2017, is a live connection to an Analysis Services instance hosted in your Power BI tenant.
+
+### What features turn off in Desktop?
+
+In the 2018 post, the Data and Relationships icons disappear. Power Query, M, the Query Editor, calculated tables, and calculated columns are gone. Power BI is the report front end, with modeling done in the underlying model. Report-level measures were added in the May 2017 Desktop release, so you can still add a measure for a single report.
+
+### Why use a live connection?
+
+One central model can support many reports, so calculations live in one place. The post also argues for change control, scale beyond Desktop memory (it cites a 2017 Microsoft demo of about 10 billion NY taxi rows), tighter control of row-level security than a file on disk, and partitions that can be processed separately.
+
+### What downsides does this article call out?
+
+It is the most limiting connection type for Desktop features. You typically need enterprise tools. The post lists Visual Studio, Team Foundation Server, and often SSIS, SQL, and SSAS, or Azure equivalents. Cost is higher than a Pro license alone. The "$10/month" Pro figure is from 2018 and should not be treated as today's price.
+
+### Is a live connection the same as DirectQuery or a composite model?
+
+No. A live connection is a thin report on an existing model. DirectQuery is a model that queries a data source at runtime. A composite model, added after this article, can mix Import and DirectQuery, including DirectQuery to a Power BI semantic model, and can add local tables on top. That pattern is not covered here.
 
 Of all the connection types, I’ve always gravitated towards this one. I imagine it is because I come from the database developer side of things. I’m a big fan of doing things one time, and having one version that controls many reports is extremely appealing. In fact, this topic was my first blog on Power BI so long ago ([here](http://www.concurrency.com/blog/w/power-bi-analysis-services-connector-rises-to-the) for those feeling nostalgic). The live connection is the most powerful of all the connections that Power BI has to offer in my opinion.
 
