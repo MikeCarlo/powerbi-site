@@ -12,7 +12,7 @@ tags:
 featuredImage: "./assets/featured.png"
 ---
 
-PowerBI.tips is excited to announce our new tool to help you build the best looking reports, **[Scrims](https://powerbi.tips/tools/scrims/)**.
+PowerBI.tips is excited to announce our new tool to help you build the best looking reports, **[Scrims](https://themes.powerbi.tips/)**.
 
 We’ve built out a fast and easy solution for snapping visualizations into place while giving your reports the extra special look and feel that allows your audiences to be impressed without losing focus on the important stuff. We developed **Scrims** to give you this shortcut to amazing looking reports
 

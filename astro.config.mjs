@@ -58,7 +58,7 @@ const clarityRedirects = {
   '/recent/': '/posts/',
   '/toolbox/': '/tools/',
   '/themes/': '/power-bi-theme-generator/',
-  '/product-category/scrims/': '/2019/12/21/scrims-instructions/',
+  '/product-category/scrims/': 'https://themes.powerbi.tips/',
   '/product-category/layouts/': '/power-designer/',
   '/product-category/game/': '/posts/',
   '/2012/10/06/using-the-powerbi-scanner-api-to-manage-entire-metadata/':

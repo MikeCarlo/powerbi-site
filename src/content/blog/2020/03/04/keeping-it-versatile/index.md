@@ -23,7 +23,7 @@ I was recently working on some new ideas for a Scrim when I stumbled upon someth
 
 ## Downloads
 
-Download this Scrim here:  [https://powerbi.tips/product/scrims-versatile/](https://powerbi.tips/?post_type=product&p=34834&preview=true)
+Download this Scrim here:  [https://powerbi.tips/product/scrims-versatile/](https://themes.powerbi.tips/)
 
 For additional details, and how you can implement all the above in this Scrim check out the video below.
 

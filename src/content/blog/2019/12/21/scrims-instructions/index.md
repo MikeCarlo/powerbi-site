@@ -14,7 +14,7 @@ featuredImage: "./assets/featured.png"
 
 Thanks for your interest in our product Scrims. For more details on what is a scrim click this link to Learn More.
 
-**Download** a scrim from the products page. You can access all the available [scrims here](https://powerbi.tips/product-category/scrims/).
+**Download** a scrim from the products page. You can access all the available [scrims here](https://themes.powerbi.tips/).
 
 ## Instructions
 
