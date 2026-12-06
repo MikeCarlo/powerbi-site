@@ -50,13 +50,35 @@ const patterns = [
     href: `${base}/podcast/`,
   },
 ];
-// Owned H2 + TL;DR + five FAQ H3s (Aero Batch 8 lock, Marko voice). extractFaqItems reads
-// this string for FAQPage JSON-LD; the visible FAQ below renders from the same items.
-const faqMarkdown = `## What are Fabric Apps, and when should a Power BI team build one?
+// Owned H2 + TL;DR, then five FAQ H3s (Aero FAQ refresh, approved by Mike 2026-12-06).
+// Only newFaqMarkdown feeds the FAQPage JSON-LD (exactly five questions). The visible
+// answers render their markdown links; the JSON-LD keeps plain text via extractFaqItems.
+const leadQuestion = 'What are Fabric Apps, and when should a Power BI team build one?';
+const leadTldrMarkdown = `**TL;DR.** Fabric Apps are TypeScript web apps built on the [Rayfin SDK](https://learn.microsoft.com/en-us/fabric/apps/rayfin-overview) and deployed to a Fabric workspace, with a managed backend, [Microsoft Entra ID sign-in, and hosting](https://learn.microsoft.com/en-us/fabric/apps/overview). Use one for writeback or custom interactions; keep KPI reporting in Power BI.`;
 
-**TL;DR.** Fabric Apps (preview) are TypeScript web apps on the Rayfin SDK, deployed to a Fabric workspace with SQL database, Entra ID sign-in, and hosting managed for you. Use one for writeback or custom interactions; keep KPI reporting in Power BI.
+const newFaqMarkdown = `### Is Fabric Apps generally available, and what do I need to create one?
 
-### How does a Fabric App work?
+Yes. Microsoft's Ignite 2026 announcements list [Rayfin and Fabric apps as generally available](https://news.microsoft.com/events/ignite/2026/book-of-news/). A Fabric (Free) license alone cannot create an app: you need [Power BI Pro or a Fabric capacity or trial, and apps on paid capacity use capacity units from the workspace](https://learn.microsoft.com/en-us/fabric/apps/licensing). The Pro option has limits, including a 1 GB PostgreSQL database and no functions, file storage, or [anonymous data access](https://learn.microsoft.com/en-us/fabric/apps/anonymous-data-access), which Mike and Tommy cover in [Ep.555](https://powerbi.tips/2026/08/18/anonymous-rayfin-fabric-apps-ep-555/).
+
+### What is Power BI Desktop for Apps, and how is it different from the Rayfin CLI?
+
+Power BI Desktop for Apps is a separate application, opened from Power BI Desktop, where you [describe an app in chat, preview it locally, and publish it to a workspace](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-for-apps/overview). It uses semantic models that already exist in the Power BI service and [does not create or modify them](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-for-apps/overview). It is [another way to create Fabric apps without the SDK and CLI workflow](https://learn.microsoft.com/en-us/fabric/apps/create-app-power-bi-desktop), while the Rayfin CLI route is to [scaffold a project, develop with GitHub Copilot or other coding agents, and deploy](https://learn.microsoft.com/en-us/fabric/apps/overview). Desktop for Apps is a preview that needs [Power BI Desktop November 2026 or later on Windows 11](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-for-apps/setup).
+
+### Does Power BI Desktop for Apps work with GitHub Enterprise?
+
+Microsoft has not said. The setup page requires [a GitHub account with a GitHub Copilot license](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-for-apps/setup), and the [FAQ](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-for-apps/faq) repeats that Power BI and GitHub sign-in are both required, but as of December 6, 2026 the Desktop for Apps pages do not mention GitHub Enterprise Cloud or ghe.com hosts. A [Fabric Community idea posted November 25, 2026](https://community.fabric.microsoft.com/idea/fbc_ideas/support-github-enterprise-cloud--ghe-com-sign-in-in-power-bi-desktop-for-apps/5437556) asks Microsoft to add ghe.com sign-in and says the current flow appears to use github.com. If your company requires enterprise-managed GitHub accounts, treat support as unconfirmed and test with one user before you plan around it.
+
+### Can a Fabric app call a Fabric data agent?
+
+Yes. Microsoft says developers can [embed conversational experiences powered by Power BI semantic models and Fabric data agents in their Fabric apps](https://news.microsoft.com/events/ignite/2026/book-of-news/). Rayfin's own sample skill shows [calling a published data agent from a Rayfin function over MCP, with the Fabric token kept on the server](https://github.com/microsoft/rayfin/blob/main/samples/universal-app/template/.agents/skills/fabric-data-agent/SKILL.md). A published data agent [becomes an MCP server](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-mcp-server), and that page lists [a paid F2 or higher Fabric capacity, or Power BI Premium P1 or higher with Fabric enabled](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-mcp-server), as a prerequisite.
+
+### Can I use Claude and MCP with Fabric apps and Fabric data?
+
+Claude Code is one of the coding agents the [Rayfin docs list for building Rayfin apps](https://learn.microsoft.com/en-us/fabric/apps/rayfin-overview). For querying data, the [Fabric IQ MCP server](https://learn.microsoft.com/en-us/fabric/iq/connectors/fabric-iq-mcp) gives MCP clients a read-only toolset over Power BI reports and semantic models, but it does not currently support data agents, and Microsoft's plugin repo lists [Claude (web and desktop) as available through a custom connector](https://github.com/microsoft/fabriciq-thirdparty-plugins). Microsoft also warns that [data agent responses sent to an MCP client might leave Fabric's compliance boundary](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-mcp-server). In [Ep.494](https://powerbi.tips/2026/01/16/mcp-your-fabric-data-ep-494/), Mike says he sends client-related MCP work only through GitHub Copilot in VS Code, because prompts sent straight to Claude or ChatGPT go to their servers.
+`;
+
+// Existing basics, unchanged copy. Visible below the new FAQs, kept out of the JSON-LD.
+const basicsMarkdown = `### How does a Fabric App work?
 
 You define data models as TypeScript classes with decorators such as \`@entity()\`, \`@text()\`, and \`@uuid()\`, and Fabric Apps generates the database schema and GraphQL endpoints (Microsoft Learn). Running \`npx rayfin up\` creates the Fabric Apps item in your workspace with a SQL database in Fabric, Microsoft Entra ID single sign-on, and static hosting for the frontend.
 
@@ -77,7 +99,7 @@ Deployed apps sign users in with Microsoft Entra ID single sign-on (Microsoft Le
 On Explicit Measures, watch Ep.547: The Hype of Rayfin, Ep.554: Fabric as a Backend, Ep.555: Anonymous Rayfin Fabric Apps, and Ep.563: Fabric Apps Fit into the PBI World. On Agentic Thinking, the sister show from PowerBI.tips, watch Ep.19: Rayfin, Ep.20: Rayfin Build, Ep.22: Fabric App - Rayfin Templates Build, Ep.23: Fabric Apps Rayfin, Ep.25: Replit and Fabric Apps Rayfin, Ep.34: Fabric SQL w Anonymous Access, and Ep.43: Rayfin Hot new Features.
 `;
 
-const faqItems = extractFaqItems(faqMarkdown);
+const faqItems = extractFaqItems(newFaqMarkdown);
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -87,7 +109,27 @@ const faqJsonLd = {
     acceptedAnswer: { '@type': 'Answer', text: item.answer },
   })),
 };
-const [ownedFaq, ...faqRest] = faqItems;
+const basicsItems = extractFaqItems(basicsMarkdown);
+
+// Visible FAQ answers: first paragraph under each H3, with markdown links and bold rendered.
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const renderInlineMarkdown = (markdown: string) =>
+  escapeHtml(markdown)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, text, href) =>
+      href.startsWith('/')
+        ? `<a href="${base}${href}">${text}</a>`
+        : `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+const visibleFaq = newFaqMarkdown
+  .split(/^### /m)
+  .filter((chunk) => chunk.trim())
+  .map((chunk) => {
+    const [heading, ...rest] = chunk.split('\n');
+    const answer = rest.map((line) => line.trim()).find((line) => line) ?? '';
+    return { question: heading.trim(), html: renderInlineMarkdown(answer) };
+  });
+const leadTldrHtml = renderInlineMarkdown(leadTldrMarkdown);
 
 const fabricAppsLinks = [
   { label: "The Hype of Rayfin - Ep.547", href: "/2026/07/21/the-hype-of-rayfin-ep-547/" },
@@ -107,7 +149,7 @@ const fabricAppsLinks = [
 
 <BaseLayout
   title="Fabric Apps (Rayfin) for Power BI teams | PowerBI.tips"
-  description="What are Fabric Apps, and when should a Power BI team build one?"
+  description="Fabric Apps (Rayfin) for Power BI teams: what they are, licensing, Power BI Desktop for Apps, GitHub sign-in, data agents, and Claude with MCP."
   jsonLd={faqJsonLd}
 >
   <section class="mb-10">
@@ -126,9 +168,15 @@ const fabricAppsLinks = [
   </section>
 
   <section class="mb-12 prose max-w-none">
-    <h2>{ownedFaq.question}</h2>
-    <p><strong>TL;DR.</strong> {ownedFaq.answer.replace(/^TL;DR\.\s*/, '')}</p>
-    {faqRest.map((item) => (
+    <h2>{leadQuestion}</h2>
+    <p set:html={leadTldrHtml} />
+    {visibleFaq.map((item) => (
+      <>
+        <h3>{item.question}</h3>
+        <p set:html={item.html} />
+      </>
+    ))}
+    {basicsItems.map((item) => (
       <>
         <h3>{item.question}</h3>
         <p>{item.answer}</p>
