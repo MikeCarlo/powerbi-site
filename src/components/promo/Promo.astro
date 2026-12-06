@@ -26,6 +26,13 @@ const homePromos = placement === 'home'
       .map((p) => ({ promo: p, Card: promoCards[p.card], href: promoHref(p, 'home', content) }))
   : [];
 ---
+{/* Promo card fonts: included once here instead of once per card, so a page never loads the stylesheet twice. */}
+{(homePromos.length > 0 || popPromos.length > 0) && (
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+)}
+{(homePromos.length > 0 || popPromos.length > 0) && (
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@800&display=swap" />
+)}
 {homePromos.length > 0 && (
   <div class="promo-home-row">
     {homePromos.map(({ promo: p, Card: HomeCard, href: homeHref }) => (

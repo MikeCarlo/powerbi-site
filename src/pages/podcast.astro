@@ -46,10 +46,14 @@ const podcastPosts = allPosts
         </p>
 
         <img
-          src={`${base}/images/podcast/explicit-measures-card.svg`}
+          src={`${base}/images/podcast/explicit-measures-card.webp`}
           alt="Explicit Measures Podcast artwork"
-          class="rounded-xl w-full mt-5"
-          loading="lazy"
+          class="rounded-xl w-full h-auto mt-5"
+          width="1080"
+          height="1080"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
         />
 
         <p class="mt-4 text-neutral-600">
@@ -67,10 +71,13 @@ const podcastPosts = allPosts
         </p>
 
         <img
-          src={`${base}/images/podcast/agentic-thinking-card.svg`}
+          src={`${base}/images/podcast/agentic-thinking-card.webp`}
           alt="Agentic Thinking podcast artwork"
-          class="rounded-xl w-full mt-5"
+          class="rounded-xl w-full h-auto mt-5"
+          width="1080"
+          height="1080"
           loading="lazy"
+          decoding="async"
         />
 
         <p class="mt-4 text-neutral-600">
@@ -123,16 +130,30 @@ const podcastPosts = allPosts
 
   <section class="mb-12">
     <h2 class="text-2xl font-semibold text-neutral-900 mb-4">Explicit Measures — Listen on Spotify</h2>
-    <iframe 
-      src="https://open.spotify.com/embed/show/230fp78XmHHRXTiYICRLVv?utm_source=generator" 
-      width="100%" 
-      height="232" 
-      frameborder="0" 
-      allowfullscreen 
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-      class="rounded-xl"
-      loading="lazy"
-    ></iframe>
+    <!-- Click-to-load facade: the Spotify player (about 850 KB) loads only after a click. -->
+    <button
+      type="button"
+      class="embed-facade embed-facade--spotify rounded-xl"
+      data-embed-src="https://open.spotify.com/embed/show/230fp78XmHHRXTiYICRLVv?utm_source=generator"
+      data-embed-title="Explicit Measures Podcast on Spotify"
+      data-embed-allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      data-embed-height="232"
+      aria-label="Load the Spotify player for the Explicit Measures Podcast"
+    >
+      <img
+        src={`${base}/images/podcast/explicit-measures-card.webp`}
+        alt=""
+        width="200"
+        height="200"
+        loading="lazy"
+        decoding="async"
+        class="embed-facade__thumb rounded-lg"
+      />
+      <span class="embed-facade__play" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#212121" fill-opacity=".85"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>
+    </button>
+    <noscript>
+      <iframe src="https://open.spotify.com/embed/show/230fp78XmHHRXTiYICRLVv?utm_source=generator" title="Explicit Measures Podcast on Spotify" width="100%" height="232" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" class="rounded-xl" loading="lazy"></iframe>
+    </noscript>
   </section>
 
   <section class="mb-12">
@@ -141,18 +162,29 @@ const podcastPosts = allPosts
       If just listening isn't enough, you can join us live on YouTube where every episode is streamed Live.
     </p>
     <div class="aspect-video max-w-2xl">
-      <iframe 
-        title="Explicit Measures - Podcast" 
-        width="100%" 
-        height="100%" 
-        src="https://www.youtube.com/embed/videoseries?list=PLn1m_aBmgsbHr83c1P6uqaWF5PLdFzOjj" 
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-        referrerpolicy="strict-origin-when-cross-origin" 
-        allowfullscreen
-        class="rounded-xl"
-        loading="lazy"
-      ></iframe>
+      <!-- Click-to-load facade: the YouTube playlist player (about 1.2 MB) loads only after a click. -->
+      <button
+        type="button"
+        class="embed-facade embed-facade--youtube rounded-xl"
+        data-embed-src="https://www.youtube.com/embed/videoseries?list=PLn1m_aBmgsbHr83c1P6uqaWF5PLdFzOjj&autoplay=1"
+        data-embed-title="Explicit Measures - Podcast"
+        data-embed-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        aria-label="Play the Explicit Measures Podcast playlist on YouTube"
+      >
+        <img
+          src={`${base}/images/podcast/podcast-hero.jpg`}
+          width="1024"
+          height="576"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class="embed-facade__poster"
+        />
+        <span class="embed-facade__play" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#212121" fill-opacity=".85"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>
+      </button>
+      <noscript>
+        <iframe title="Explicit Measures - Podcast" width="100%" height="100%" src="https://www.youtube.com/embed/videoseries?list=PLn1m_aBmgsbHr83c1P6uqaWF5PLdFzOjj" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="rounded-xl" loading="lazy"></iframe>
+      </noscript>
     </div>
   </section>
 
@@ -263,6 +295,38 @@ const podcastPosts = allPosts
       <p class="text-neutral-500">No episodes found.</p>
     )}
   </section>
+
+  <style>
+    .embed-facade { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: pointer; overflow: hidden; background: #171717; }
+    .embed-facade--spotify { height: 232px; display: flex; align-items: center; padding: 16px; background: #2B353E; }
+    .embed-facade--youtube { height: 100%; }
+    .embed-facade__thumb { height: 200px; width: 200px; object-fit: cover; }
+    .embed-facade__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .embed-facade__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); transition: transform .15s ease; }
+    .embed-facade:hover .embed-facade__play, .embed-facade:focus-visible .embed-facade__play { transform: translate(-50%, -50%) scale(1.1); }
+    .embed-facade:hover .embed-facade__play path:first-child, .embed-facade:focus-visible .embed-facade__play path:first-child { fill: #f00; fill-opacity: 1; }
+    .embed-facade:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+  </style>
+
+  <script>
+    // Swap each click-to-load facade for its real iframe on click.
+    document.querySelectorAll<HTMLButtonElement>('button[data-embed-src]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const iframe = document.createElement('iframe');
+        iframe.src = btn.dataset.embedSrc ?? '';
+        iframe.title = btn.dataset.embedTitle ?? '';
+        iframe.allow = btn.dataset.embedAllow ?? '';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.width = '100%';
+        iframe.height = btn.dataset.embedHeight ?? '100%';
+        iframe.className = 'rounded-xl';
+        iframe.style.border = '0';
+        btn.replaceWith(iframe);
+        iframe.focus();
+      }, { once: true });
+    });
+  </script>
 
   <script>
     import { AGENTIC_RSS_URL, parseAgenticRss, type AgenticEpisode } from '../lib/agenticThinkingEpisodes';

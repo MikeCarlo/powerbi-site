@@ -9,13 +9,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const INITIAL_POSTS = 12;
 const BATCH_SIZE = 12;
+// The home feed renders only the newest posts to keep the page light.
+// /posts/ (full archive) and /page/N/ still link to every post.
+const HOME_FEED_LIMIT = 30;
 
 const posts = (await getCollection('blog'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .map((post) => ({
     ...post,
     slug: post.id.replace(/\/index\.mdx?$/, '').replace(/\.mdx?$/, '')
-  }));
+  }))
+  .slice(0, HOME_FEED_LIMIT);
 
 ---
 
@@ -93,6 +97,10 @@ const posts = (await getCollection('blog'))
       </button>
     </div>
 
+    <div class="mt-6 flex justify-center">
+      <a class="text-sm font-semibold text-blue-600 hover:text-blue-700" href={`${base}/posts/`}>See all posts</a>
+    </div>
+
     <script define:vars={{ initialPosts: INITIAL_POSTS, batchSize: BATCH_SIZE }}>
       (function () {
         const btn = document.getElementById('load-more-posts');
@@ -117,5 +125,4 @@ const posts = (await getCollection('blog'))
       })();
     </script>
   </section>
-</BaseLayout>
 </BaseLayout>
