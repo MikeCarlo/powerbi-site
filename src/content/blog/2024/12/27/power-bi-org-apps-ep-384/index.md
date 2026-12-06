@@ -1,5 +1,5 @@
 ---
-title: "Power BI Org Apps – Ep. 384"
+title: "Power BI Org Apps vs Workspace Apps (Ep. 384)"
 date: "2024-12-27"
 authors:
   - "Mike Carlo"
@@ -16,7 +16,20 @@ tags:
   - "Workspace"
   - "Governance"
 excerpt: "Mike, Tommy, and Seth break down the new Org Apps experience in Power BI and how it changes the way you package and ship content to your organization. They cover practical setup patterns, governance considerations, and what to watch for as the feature continues to evolve."
+metaDescription: "What a Power BI org app is, how it differs from a workspace app, what it can hold, and who gets access. Generally available per Microsoft Learn. Ep. 384."
 featuredImage: "./assets/featured.png"
+tldr: "Mike, Tommy, and Seth compare the new Org Apps item in Fabric with workspace apps: several apps per workspace, new content types, and automatic semantic model access. They also weigh when to keep app audiences. Recorded while org apps were in preview."
+faq:
+  - q: "What is an org app in Power BI and Fabric?"
+    a: "Org Apps are positioned as a modernization of the traditional workspace app, rebuilt as an item in Fabric. The hosts call it the third iteration of apps in Power BI. You can create and maintain several app experiences from one workspace without cloning content or creating a maze of redundant workspaces."
+  - q: "How is an org app different from a workspace app?"
+    a: "You can create many org apps in one workspace, while a workspace app is one per workspace. Org apps are a Fabric-only feature, they act like any other Fabric item, and you can pick any hex color and icon instead of a short fixed list. The hosts also highlight that access to semantic models is granted and revoked automatically."
+  - q: "What content can an org app include?"
+    a: "A workspace app holds reports, scorecards, and dashboards. The hosts note that an org app can also hold notebooks, including read-only notebooks, and real-time dashboards. A notebook lets you combine text, images, and interactive visuals into one story that viewers can read but not edit."
+  - q: "How do I package an org app for different audiences?"
+    a: "Executives, sales, finance, and operations often need different landing experiences over the same semantic models. The episode says org apps encourage purpose-built bundles of content and navigation that match how each group works, instead of just sharing the report."
+  - q: "Should I replace my workspace app audiences with org apps?"
+    a: "Not automatically, based on how the hosts talk it through. One host first thought four app audiences would become four org apps, then changed course: if you have four security branches in a workspace app, you can probably keep the audiences, because consumers who already have 10 to 15 apps do not need that number multiplied. The hosts also cover ownership, access, naming, release cadence, and change control so org apps do not become another unmanaged publishing surface."
 ---
 
 Mike, Tommy, and Seth break down the new Org Apps experience in Power BI and how it changes the way you package and ship content to your organization. They cover practical setup patterns, governance considerations, and what to watch for as the feature continues to evolve.

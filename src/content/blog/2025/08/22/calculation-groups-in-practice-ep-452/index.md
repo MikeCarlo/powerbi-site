@@ -1,5 +1,5 @@
 ---
-title: "Calculation Groups in Practice – Ep. 452"
+title: "Power BI Calculation Groups Explained (Ep. 452)"
 date: "2025-08-22"
 authors:
   - "Mike Carlo"
@@ -16,7 +16,23 @@ tags:
   - "Semantic Models"
   - "OneLake"
 excerpt: "Mike and Tommy explore calculation groups in practice—one of DAX's most powerful features for reducing measure proliferation and creating dynamic calculation patterns. They reference SQLBI's deep dives and Bernat's practical blog posts."
+metaDescription: "What a Power BI calculation group is, how to add one in Model view, and when field parameters are the better pick. Mike and Tommy, Ep. 452."
 featuredImage: "./assets/featured.png"
+tldr: "A calculation group of items like YTD, QTD, and PY can change any measure, which means fewer measures to build. Mike and Tommy cover when groups help, why Tommy tries field parameters first, and where they cause headaches."
+faq:
+  - q: "What is a calculation group in Power BI?"
+    a: "A calculation group lets you define a set of calculation items that change how measures are evaluated. Instead of creating Sales YTD, Sales QTD, and Sales PY as separate measures, you build one group with YTD, QTD, and PY items. The group applies to any measure dynamically, which cuts the measure count in models with many time intelligence variants."
+  - q: "What are calculation groups used for?"
+    a: "Mike and Tommy name four uses. Time intelligence, such as YTD, QTD, PY, and PY YTD from one group. Currency conversion applied dynamically to any financial measure. Dynamic formatting strings applied across measures. Comparison patterns such as Actual vs. Budget and Forecast vs. Actual."
+  - q: "Should I use calculation groups or field parameters?"
+    a: "Tommy tries field parameters first and says they solve about 90 percent of what he is trying to do. His next option is a bulk-create tool such as Tabular Editor, and calculation groups come last as his fail-safe, mostly for time intelligence. Mike builds them when only he or his BI team creates the reports, and he deprioritizes them when users build their own reports from the semantic model."
+  - q: "Do calculation groups work with row-level security?"
+    a: "Row-level security still applies as normal. One host describes it as a filter applied before any calculation group runs, so security filters the dimension tables and trickles down to the fact table first. Tommy's caution is that models that use calculation groups usually need row-level security too, so test the combination thoroughly before you release it."
+  - q: "What should I watch out for with calculation groups?"
+    a: "Precedence matters when more than one calculation group applies, so understand it before you combine groups. Start with time intelligence before anything complex, and test thoroughly, because calculation groups can give unexpected results when combined. Tommy adds that they change how the whole model behaves, not only the measures you pick."
+related:
+  - label: "Excel vs. Field Parameters (Ep. 505)"
+    url: "/2026/02/25/excel-vs-field-parameters-ep-505/"
 ---
 
 Calculation groups are one of DAX's most powerful features, but they can also be one of the most confusing. Mike and Tommy break down practical use cases, walk through the SQLBI documentation, and share patterns that work in real-world semantic models.

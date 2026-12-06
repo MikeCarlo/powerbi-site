@@ -1,5 +1,5 @@
 ---
-title: "PBIP or PBIX? – Ep. 469"
+title: "PBIP vs PBIX: Which Format to Use? (Ep. 469)"
 date: "2025-10-22"
 authors:
   - "Mike Carlo"
@@ -16,7 +16,25 @@ tags:
   - "TMDL"
   - "Git"
 excerpt: "Mike and Tommy debate the big question: should you migrate from PBIX to PBIP? They break down who benefits most from the new project format, whether it's too developer-heavy for business users, and what the migration path looks like."
+metaDescription: "PBIX is one binary file. PBIP saves your report and model as git-friendly text. Who should move, who should wait, and how to convert. Ep. 469."
 featuredImage: "./assets/featured.png"
+tldr: "Mike and Tommy debate whether to move from PBIX to PBIP. Developers and teams with CI/CD should move now, solo analysts and business users can stay on PBIX, and mixed teams should start new work in PBIP without force-migrating existing files."
+faq:
+  - q: "What is the difference between PBIX and PBIP?"
+    a: "PBIX is the traditional binary format: one file with everything packed in, so you cannot diff it, merge it, or easily version control it. PBIP is the new project format that splits reports, models, and metadata into text files. It is git-friendly and uses TMDL for model definitions and PBIR for report definitions."
+  - q: "Why would I move from PBIX to PBIP?"
+    a: "The case for PBIP is real source control, with diffs, branches, pull requests, and code review on measures and report layouts. Model definitions become human-readable TMDL text files. Several developers can work on one project without binary merge problems, and automated testing and deployment through CI/CD becomes possible."
+  - q: "Why would I stay on PBIX?"
+    a: "PBIX is a simpler workflow with one file and no git knowledge required, and analysts who do not use git should not be forced into it. The hosts also point to tooling that is still maturing, with some features still catching up, and to the time it takes to convert files and retrain a team."
+  - q: "Who should move to PBIP now?"
+    a: "Mike and Tommy say professional BI developers should move now, because the source control benefits alone are worth it. Teams with CI/CD should move too, since PBIP is a prerequisite for real deployment pipelines. Solo analysts and business users should stay on PBIX until the tooling smooths out, and mixed teams should start new projects in PBIP without force-migrating existing PBIX files."
+  - q: "How do I migrate from PBIX to PBIP?"
+    a: "The episode's path has five steps. Open your PBIX in Power BI Desktop and save it as PBIP. Review the generated file structure. Initialize a git repo. Set up your branching strategy. Learn the TMDL and PBIR file structure so you can review diffs."
+related:
+  - label: "Uses for TMDL & VS Code (Ep. 424)"
+    url: "/2025/05/16/uses-for-tmdl-and-vs-code-ep-424/"
+  - label: "PBIP (Ep. 228)"
+    url: "/2023/06/30/pbip-ep-228/"
 ---
 
 The Power BI Desktop Project (PBIP) format is here, and it promises source control, TMDL integration, and a text-based future. But is it ready for everyone, or just for developers? Mike and Tommy weigh the pros, cons, and practical realities of moving from PBIX to PBIP.

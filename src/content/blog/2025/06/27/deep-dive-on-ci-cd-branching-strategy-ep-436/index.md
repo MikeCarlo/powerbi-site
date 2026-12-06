@@ -1,5 +1,5 @@
 ---
-title: "Deep Dive on CI/CD Branching Strategy – Ep. 436"
+title: "CI/CD Branching Strategy for Fabric (Ep. 436)"
 date: "2025-06-27"
 authors:
   - "Mike Carlo"
@@ -17,7 +17,25 @@ tags:
   - "Microsoft Fabric"
   - "Source Control"
 excerpt: "Mike, Tommy, and guest Mathias Thierbach unpack CI/CD branching strategies — Git Flow, GitHub Flow, GitLab Flow, and trunk-based development — exploring how they apply to Microsoft Fabric, the tooling gaps that remain, and practical advice for teams just getting started with source control."
+metaDescription: "Git Flow, GitHub Flow, GitLab Flow, and trunk-based development compared for Fabric, plus a crawl, walk, run path. Ep. 436 with Mathias Thierbach."
 featuredImage: "./assets/featured.png"
+tldr: "Mathias Thierbach joins Mike and Tommy to compare Git Flow, GitHub Flow, GitLab Flow, and trunk-based development for Fabric. The advice: work backwards from production, keep branches and environments separate, and connect a workspace to git before adding automation."
+faq:
+  - q: "What is a branching strategy and why does it matter?"
+    a: "A branching strategy is how many parallel copies of the work you allow, how long people stay isolated in them, and how often they come back to coordinate. Mathias compares it to painters on a mural: each painter takes a copy into a separate room, then merges changes back into the shared painting. The hosts land on three reasons it matters: collaboration, conflict detection, and conflict resolution."
+  - q: "What are the four main Git branching strategies?"
+    a: "Git Flow is the most complex, with permanent develop, release, hotfix, and main branches. GitHub Flow is main plus short-lived feature branches merged by pull request. GitLab Flow adds environment branches such as staging and production. Trunk-based development is the simplest: in its strictest form everyone commits to main, which is viable only with robust CI/CD automation. Mike prefers trunk-based for Fabric."
+  - q: "Is GitLab Flow the same as GitLab CI?"
+    a: "No, GitLab Flow here is a branching pattern, not a CI tool. In this episode it means GitHub Flow plus environment branches such as staging and production. The episode compares four branching strategies for Fabric and Power BI teams. It does not compare GitLab's pipeline tooling with Power BI."
+  - q: "Are Git branches and deployment environments the same thing?"
+    a: "No, Mathias says branches and environments are different things, and your branching strategy should align with your environments without mirroring them one to one. He recommends thinking backwards from production: how many environments you need, what your release cadence is, and what guardrails exist before something goes live. For Fabric, every developer needs at least a feature workspace, and a typical enterprise path is feature workspaces, then dev, staging, and production."
+  - q: "How should a team start with source control in Fabric?"
+    a: "The hosts recommend crawl, walk, run. Start with backups by connecting the workspace to git for version history. Set up dev and prod with deployment pipelines. Get proper tooling such as VS Code or GitHub Desktop. Graduate to short-lived feature branches with pull requests, then automate. Mike's parting line is that every Fabric workspace of any importance should be attached to git."
+related:
+  - label: "Fabric Deployment Plan (Ep. 573)"
+    url: "/2026/10/20/fabric-deployment-plan-ep-573/"
+  - label: "Help! How Do We CI/CD (Ep. 514)"
+    url: "/2026/03/27/explicit-measures-podcast-ep-514-help-how-do-we-ci-cd/"
 ---
 
 In Episode 436 of Explicit Measures, Mike and Tommy welcome back Mathias Thierbach for the fourth and final installment of their DevOps deep-dive series. This time, the conversation zeroes in on branching strategies — the different patterns teams use to manage parallel development, resolve conflicts, and ship code to production. They compare Git Flow, GitHub Flow, GitLab Flow, and trunk-based development, debate Microsoft's CI/CD documentation for Fabric, and give honest assessments of the tooling landscape.

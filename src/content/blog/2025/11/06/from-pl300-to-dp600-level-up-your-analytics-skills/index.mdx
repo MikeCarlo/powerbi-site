@@ -1,5 +1,5 @@
 ---
-title: "From PL-300 to DP-600: Level Up Your Analytics Skills"
+title: "PL-300 vs DP-600: What Changes in Fabric"
 date: "2025-11-06"
 authors:
   - "Mike Carlo"
@@ -16,6 +16,7 @@ tags:
   - "Direct Lake"
   - "Fabric Data Days"
 excerpt: "Mike Carlo and Pragati walk through everything you need to know to level up from PL-300 to DP-600 — from lakehouses and pipelines to semantic model optimization and security in Microsoft Fabric."
+metaDescription: "PL-300 vs DP-600: what the Fabric Analytics Engineer exam adds, including Direct Lake, lakehouses, pipelines, and security. Mike Carlo and Pragati."
 featuredImage: "./assets/featured.png"
 ---
 
@@ -30,6 +31,31 @@ Already certified as a Power BI Data Analyst (PL-300) and ready for the next ste
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
   allowfullscreen
 ></iframe>
+
+## What is the difference between PL-300 and DP-600?
+
+**TL;DR.** PL-300 is the Power BI Data Analyst exam. DP-600 is the intermediate Fabric Analytics Engineer exam, which adds lakehouses and warehouses, Dataflow Gen2, notebooks and pipelines, Direct Lake, deeper security, and the development lifecycle. In this Fabric Data Days session Mike Carlo and Pragati walk through each area and share a study plan.
+
+### What is the difference between PL-300 and DP-600?
+
+PL-300 is the Power BI Data Analyst certification. DP-600 is the Microsoft Certified: Fabric Analytics Engineer Associate exam, which Microsoft Learn rates intermediate. The session frames DP-600 as the step from single-report Power BI work to enterprise data engineering, semantic model management, and solution lifecycle governance. Microsoft Learn says the exam assesses three areas: maintain a data analytics solution, prepare data, and implement and manage semantic models. See the [DP-600 exam page](https://learn.microsoft.com/credentials/certifications/exams/dp-600/).
+
+### What do I need to learn in Fabric that PL-300 did not cover?
+
+Where data lives and how it gets there. Storage is a lakehouse, a warehouse, or a SQL database, all on OneLake. Data gets in with Dataflow Gen2 (Power Query plus a data destination), notebooks (Python, PySpark, Scala, SQL, and R), pipelines for no-code orchestration, and shortcuts that reference data without copying it. Mike also says to learn T-SQL, because it shows up everywhere in the platform.
+
+### What is Direct Lake, and how is it different from Import and DirectQuery?
+
+Import pulls and compresses data into the semantic model. DirectQuery queries the source live. Direct Lake is the third option: the data is already compressed upstream in the lakehouse as columnar Parquet and Delta files, and the semantic model loads it from the lake into memory with no import step. If the model exceeds limits or hits security constraints it can fall back to DirectQuery, and you can turn fallback off so it fails instead. Composite models can mix Direct Lake tables with DirectQuery tables or tables from several lakehouses.
+
+### How should I prepare for DP-600?
+
+Mike's five steps: get hands-on and click through Fabric, use the one-click sample data in every lakehouse and SQL database, learn T-SQL, complete the free Microsoft Learn modules aligned to the exam, and join a study group. Microsoft's [DP-600 preparation collection](https://aka.ms/dp600/prepare) has study guides, learning paths, and labs. Microsoft Learn lists the exam as 100 minutes.
+
+### What security and lifecycle topics does the jump to DP-600 add?
+
+Security works at several levels: workspace roles (Admin, Member, Contributor, Viewer), item-level permissions, OneLake data access controls, and semantic model security such as row-level security, object-level security, and sensitivity labels. The session's advice is fewer, well-designed semantic models with proper roles, and filtering on dimension tables, not fact tables. For the lifecycle it covers deployment pipelines, Git integration with Azure DevOps or GitHub, testing, monitoring, and CI/CD automation through APIs and service principals.
+
 
 ## Overview
 
