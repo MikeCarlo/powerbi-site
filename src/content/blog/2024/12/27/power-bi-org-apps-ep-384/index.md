@@ -30,6 +30,9 @@ faq:
     a: "Executives, sales, finance, and operations often need different landing experiences over the same semantic models. The episode says org apps encourage purpose-built bundles of content and navigation that match how each group works, instead of just sharing the report."
   - q: "Should I replace my workspace app audiences with org apps?"
     a: "Not automatically, based on how the hosts talk it through. One host first thought four app audiences would become four org apps, then changed course: if you have four security branches in a workspace app, you can probably keep the audiences, because consumers who already have 10 to 15 apps do not need that number multiplied. The hosts also cover ownership, access, naming, release cadence, and change control so org apps do not become another unmanaged publishing surface."
+related:
+  - label: "Microsoft Learn: Org apps"
+    url: "https://learn.microsoft.com/power-bi/explore-reports/org-app-items"
 ---
 
 Mike, Tommy, and Seth break down the new Org Apps experience in Power BI and how it changes the way you package and ship content to your organization. They cover practical setup patterns, governance considerations, and what to watch for as the feature continues to evolve.

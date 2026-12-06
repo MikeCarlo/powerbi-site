@@ -33,6 +33,8 @@ faq:
 related:
   - label: "Excel vs. Field Parameters (Ep. 505)"
     url: "/2026/02/25/excel-vs-field-parameters-ep-505/"
+  - label: "Microsoft Learn: Calculation groups"
+    url: "https://learn.microsoft.com/power-bi/transform-model/calculation-groups"
 ---
 
 Calculation groups are one of DAX's most powerful features, but they can also be one of the most confusing. Mike and Tommy break down practical use cases, walk through the SQLBI documentation, and share patterns that work in real-world semantic models.

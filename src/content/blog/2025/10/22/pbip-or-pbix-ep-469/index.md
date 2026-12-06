@@ -35,6 +35,8 @@ related:
     url: "/2025/05/16/uses-for-tmdl-and-vs-code-ep-424/"
   - label: "PBIP (Ep. 228)"
     url: "/2023/06/30/pbip-ep-228/"
+  - label: "Microsoft Learn: Power BI Desktop projects"
+    url: "https://learn.microsoft.com/power-bi/developer/projects/projects-overview"
 ---
 
 The Power BI Desktop Project (PBIP) format is here, and it promises source control, TMDL integration, and a text-based future. But is it ready for everyone, or just for developers? Mike and Tommy weigh the pros, cons, and practical realities of moving from PBIX to PBIP.

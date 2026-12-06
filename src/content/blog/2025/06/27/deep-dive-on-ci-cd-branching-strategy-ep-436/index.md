@@ -36,6 +36,8 @@ related:
     url: "/2026/10/20/fabric-deployment-plan-ep-573/"
   - label: "Help! How Do We CI/CD (Ep. 514)"
     url: "/2026/03/27/explicit-measures-podcast-ep-514-help-how-do-we-ci-cd/"
+  - label: "Microsoft Learn: Fabric Git integration"
+    url: "https://learn.microsoft.com/fabric/cicd/git-integration/intro-to-git-integration"
 ---
 
 In Episode 436 of Explicit Measures, Mike and Tommy welcome back Mathias Thierbach for the fourth and final installment of their DevOps deep-dive series. This time, the conversation zeroes in on branching strategies — the different patterns teams use to manage parallel development, resolve conflicts, and ship code to production. They compare Git Flow, GitHub Flow, GitLab Flow, and trunk-based development, debate Microsoft's CI/CD documentation for Fabric, and give honest assessments of the tooling landscape.
