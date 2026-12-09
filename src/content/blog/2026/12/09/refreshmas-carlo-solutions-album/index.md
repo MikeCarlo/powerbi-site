@@ -20,8 +20,6 @@ featuredImage: "./assets/featured.png"
 
 **TL;DR.** Refreshmas is a new album from Carlo Solutions with 13 holiday tracks for data people. It is out now on Spotify and runs about 31 minutes.
 
-![Refreshmas album cover: a reindeer pulling a sleigh loaded with old computers and wrapped gifts through a snowy forest](./assets/album-cover.png)
-
 The album is out now on Spotify. You can play it right here or open it in the app.
 
 <iframe
