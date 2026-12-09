@@ -71,6 +71,15 @@ export const rayfinGames: RayFinGame[] = [
     description:
       'Real-world tag for your phone. The ring shrinks, Seekers hunt Runners and the last Runners standing win. Host a match and have friends scan a QR to join, or try it with bots.',
   },
+  {
+    slug: 'this-or-that',
+    title: 'This or That',
+    url: 'https://brief-horn-6ac3b16a6e-northcentralus.webapp.fabricapps.net/',
+    genre: 'Daily questions',
+    extraAllow: ['web-share', 'clipboard-write'],
+    description:
+      'A daily round of three This or That questions. Pick a side, see how everyone voted, and come back tomorrow for a fresh set.',
+  },
 ];
 
 export const IFRAME_ALLOW = ['autoplay', 'fullscreen', 'gamepad'];
