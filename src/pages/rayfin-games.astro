@@ -8,7 +8,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // The visible FAQ and the FAQPage JSON-LD render from these same strings.
 const hubQuestion = "What is RayFin Games?";
 const hubSummary =
-  "RayFin Games is six free browser games the PowerBI.tips team built as tests, to see how far we could push Rayfin, the SDK behind Microsoft Fabric Apps. Each one stretches Rayfin in a different direction, from physics and rhythm to your camera and your phone's GPS.";
+  "RayFin Games is seven free browser games the PowerBI.tips team built as tests, to see how far we could push Rayfin, the SDK behind Microsoft Fabric Apps. Each one stretches Rayfin in a different direction, from physics and rhythm to your camera, your phone's GPS, and a daily question round.";
 const hubFaqs: { question: string; answer: string }[] = [
   {
     question: "Why did you build games with Rayfin?",
@@ -18,12 +18,12 @@ const hubFaqs: { question: string; answer: string }[] = [
   {
     question: "Which games are in RayFin Games?",
     answer:
-      "Six: Angry Data (physics slingshot), Bit Drop (falling-block puzzle), Data Shuffle (rhythm), Paginated Report Bear (pixel platformer), Squishy Bob (neon platformer) and Hunt Ring (GPS tag battle royale).",
+      "Seven: Angry Data (physics slingshot), Bit Drop (falling-block puzzle), Data Shuffle (rhythm), Paginated Report Bear (pixel platformer), Squishy Bob (neon platformer), Hunt Ring (GPS tag battle royale) and This or That (daily questions).",
   },
   {
     question: "Are the games free?",
     answer:
-      "Yes. All six are free to play in your browser, with nothing to install.",
+      "Yes. All seven are free to play in your browser, with nothing to install.",
   },
   {
     question: "Why does Data Shuffle open in a new window?",
@@ -49,7 +49,7 @@ const faqJsonLd = {
 
 <BaseLayout
   title={"RayFin Games: Free Browser Games Built with Rayfin"}
-  description={"Six free browser games we built to test how far Rayfin could go: Angry Data, Bit Drop, Data Shuffle, Paginated Report Bear, Squishy Bob and Hunt Ring."}
+  description={"Seven free browser games we built to test how far Rayfin could go: Angry Data, Bit Drop, Data Shuffle, Paginated Report Bear, Squishy Bob, Hunt Ring and This or That."}
   jsonLd={faqJsonLd}
 >
   <section class="mb-10">
