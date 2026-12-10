@@ -16,6 +16,10 @@ excerpt: "Business Ops, the Power BI Desktop external-tools manager, has moved f
 featuredImage: "./assets/featured.png"
 ---
 
+<p>
+  <a class="inline-block rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700" href="https://github.com/MikeCarlo/BusinessOps/releases/latest" target="_blank" rel="noopener noreferrer">Download the latest Business Ops</a>
+</p>
+
 ## Business Ops Is Now on GitHub
 
 [Business Ops](https://github.com/MikeCarlo/BusinessOps) has moved from the PowerBI.tips Products area to its official GitHub home: [github.com/MikeCarlo/BusinessOps](https://github.com/MikeCarlo/BusinessOps).
