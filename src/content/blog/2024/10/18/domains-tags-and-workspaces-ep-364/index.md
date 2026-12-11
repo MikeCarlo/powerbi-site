@@ -1,5 +1,5 @@
 ---
-title: "Domains, Tags, & Workspaces – Ep. 364"
+title: "Fabric Domains, Tags, and Workspaces (Ep. 364)"
 date: "2024-10-18"
 authors:
   - "Mike Carlo"
@@ -15,6 +15,26 @@ tags:
   - "Microsoft Fabric"
 featuredImage: "./assets/featured.png"
 excerpt: "In Episode 364, the crew digs into Domains, Tags, and Workspaces and how they impact organization and governance in Fabric and Power BI."
+metaDescription: "What Fabric domains and tags do for Power BI governance, who can create them, and how to roll out a small tag set. Mike, Tommy, and Seth, Ep. 364."
+tldr: "Domains group workspaces by how the business is organized, and tags label items so people can find them across workspaces. Mike, Tommy, and Seth debate who should create tags, why a few meaningful tags beat many, and how domains support data ownership."
+faq:
+  - q: "What is a domain in Microsoft Fabric?"
+    a: "A domain groups workspaces, and the items in them, by business area. Microsoft Learn says the most common use is grouping data by department, and users can filter the OneLake catalog by domain. In the episode Mike calls domains an underused feature and says you need to mirror your organizational structure in the Power BI service at some level, so subject matter experts and department leads can take on delegated work as the team grows."
+  - q: "What is the difference between domains, tags, and workspaces?"
+    a: "Tommy frames them as three layers of governance for categorization, organization, and security. A workspace holds the content, a domain sits over workspaces and their content, and a tag is a label you put on an item such as a report, semantic model, or notebook. Seth sees domains as the data mesh ownership structure, where the owners of the data, often a business unit, work in their own area, while tags are about how people discover data across domains or the whole organization."
+  - q: "Who can create tags in Microsoft Fabric?"
+    a: "When the episode was recorded, tags were in preview and only an admin could create one, while content owners apply them. Seth supports that control so tagging does not become the wild west. Microsoft Learn now says Fabric admins create tenant-level tags, Fabric or domain admins create domain-level tags, users with Write or Contributor permissions can apply up to 10 tags per item, and a tenant can have up to 10,000 unique tags."
+  - q: "Should you tag every item in Fabric?"
+    a: "The hosts lean no. Seth would aim tags at people who need data but do not work in the environment every day, pointing them at curated, gold, or certified content, rather than tagging every engineering artifact. Mike floats using tags such as bronze, silver, and gold, or dev, test, and prod, so item names stop carrying every acronym. The pushback is that this is over tagging, and that a tenant can only have 10,000 tags."
+  - q: "How should you roll out tags and domains?"
+    a: "Start small. Tommy would launch a few universal tags, such as bronze, silver, gold, or data engineering, and have requests for new tags come from a domain leader. Seth would also tag the items shared across domains, so other teams know which area of the business they are plugging into. Mike asks Microsoft for tag descriptions and an admin view of every item with a given tag, and says to work out your policy through your Center of Excellence and community of practice."
+related:
+  - label: "Microsoft Learn: Domains in Microsoft Fabric"
+    url: "https://learn.microsoft.com/fabric/governance/domains"
+  - label: "Microsoft Learn: Tags in Microsoft Fabric"
+    url: "https://learn.microsoft.com/fabric/governance/tags-overview"
+  - label: "Should Fabric Domains Have Leaders? (Ep. 373)"
+    url: "/2024/11/20/should-fabric-domains-have-leaders-ep-373/"
 ---
 Welcome back to the Explicit Measures Podcast. In Episode 364, Mike Carlo and the crew dig into the latest in Power BI and Microsoft Fabric, plus what they're seeing in the community and client work.
 
