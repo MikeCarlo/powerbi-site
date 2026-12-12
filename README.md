@@ -117,7 +117,7 @@ tags:
   - "M"
   - "ETL"
   - "Best Practices"
-featuredImage: "/images/your-image.jpg"  # Optional
+featuredImage: "./assets/featured.png"  # Optional. Local file next to the post. Used as the link-preview image.
 excerpt: "A brief description of the post for previews and SEO."
 ---
 
@@ -133,6 +133,13 @@ Your content goes here...
 
 **Bold** and *italic* text supported.
 ```
+
+### Social preview images
+
+`og:image` and `twitter:image` are set once, in the base layout `<head>`.
+
+- A post with `featuredImage` (a local file such as `./assets/featured.png`) shares that built image.
+- The homepage, other pages, and posts without a featured image share `/images/brand/og-default.png` (1200×630: the header gradient with the PowerBI.tips wordmark). Podcast, tool, and game pages use that default card. Their in-page artwork is not a separate share image.
 
 ### Adding Images
 
