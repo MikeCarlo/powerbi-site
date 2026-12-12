@@ -380,7 +380,9 @@ featuredImage: "./assets/featured.png"
 [Two sentence synopsis matching the excerpt — hook the reader]
 
 <!-- The episode embed. MUST be the first YouTube iframe in the post — the
-     transcript player binds to it. Plain embed URL, no enablejsapi. -->
+     transcript player binds to it. Plain embed URL, no enablejsapi.
+     referrerpolicy is required: without a Referer, YouTube returns Error 153.
+     The build adds it if this attribute is missing. -->
 <iframe 
   width="100%" 
   height="415" 
@@ -388,6 +390,7 @@ featuredImage: "./assets/featured.png"
   title="Episode Title"
   frameborder="0" 
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+  referrerpolicy="strict-origin-when-cross-origin"
   allowfullscreen
 ></iframe>
 
@@ -514,6 +517,7 @@ written the same week may have none — that is fine, they are optional.
   title="Short Title"
   frameborder="0" 
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+  referrerpolicy="strict-origin-when-cross-origin"
   allowfullscreen
 ></iframe>
 ```
@@ -547,6 +551,7 @@ Focus on:
 
 - [ ] Episode number extracted from title
 - [ ] YouTube iframe with correct VIDEO_ID, and it is the **first** embed in the post
+- [ ] Every YouTube iframe includes `referrerpolicy="strict-origin-when-cross-origin"` (the build adds it if missing; put it in the source anyway)
 - [ ] Plain embed URL — no `enablejsapi`, no custom player wrapper
 - [ ] Transcript links all use the **episode's** VIDEO_ID (not a short's)
 - [ ] Blank line between every transcript entry (one entry per paragraph)

@@ -149,6 +149,15 @@ a {
   border-radius: 0.5rem;
 }
 
+/* The height attribute on YouTube embeds (often 415) beats aspect-ratio and
+   leaves a short, wide player. height: auto lets 16:9 apply. Other embeds,
+   such as Spotify, keep the height they declare. */
+.prose iframe[src*="youtube.com"],
+.prose iframe[src*="youtube-nocookie.com"] {
+  display: block;
+  height: auto;
+}
+
 .prose hr {
   border-color: #e5e7eb;
   margin-top: 3em;

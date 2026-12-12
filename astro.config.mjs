@@ -10,6 +10,7 @@ import mdx from '@astrojs/mdx';
 import organizedSitemap from './src/integrations/organized-sitemap.mjs';
 import remarkPowerQuery from './src/remark-powerquery.mjs';
 import rehypeSiteUtm from './src/rehype-site-utm.mjs';
+import rehypeYoutubeEmbeds from './src/rehype-youtube-embeds.mjs';
 
 const site = process.env.SITE || 'https://powerbi.tips';
 const base = process.env.BASE_PATH || '/';
@@ -83,7 +84,7 @@ export default defineConfig({
   trailingSlash: 'always',
   markdown: {
     remarkPlugins: [[remarkPowerQuery, {}]],
-    rehypePlugins: [rehypeSiteUtm],
+    rehypePlugins: [rehypeSiteUtm, rehypeYoutubeEmbeds],
     syntaxHighlight: {
       excludeLangs: ['m', 'powerquery', 'power-query'],
     },
