@@ -141,6 +141,12 @@ Your content goes here...
 - A post with `featuredImage` (a local file such as `./assets/featured.png`) shares that built image.
 - The homepage, other pages, and posts without a featured image share `/images/brand/og-default.png` (1200×630: the header gradient with the PowerBI.tips wordmark). Podcast, tool, and game pages use that default card. Their in-page artwork is not a separate share image.
 
+### YouTube embeds
+
+Use a normal iframe aimed at `https://www.youtube.com/embed/VIDEO_ID` (the same for Shorts). Include `referrerpolicy="strict-origin-when-cross-origin"` on the iframe. YouTube returns Error 153 ("Video player configuration error") when that request is sent without a Referer.
+
+The build adds the attribute to every YouTube iframe in Markdown and MDX, so older posts pick it up without an edit. Podcast posts should still keep the episode embed first and leave `enablejsapi` off — `PodcastPlayer.astro` adds that at runtime. The post template is in `.github/skills/tips-pod-post/SKILL.md`.
+
 ### Adding Images
 
 There are two common cases: **MDX/Markdown content** and **Astro pages/components**.

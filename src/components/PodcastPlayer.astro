@@ -138,9 +138,8 @@
     background: #000;
   }
 
-  /* The embeds carry height="415", which beats `aspect-ratio` (that only applies
-     when a dimension is auto). Inline embeds keep that fixed height site-wide;
-     the mini-player releases it so the small frame stays 16:9. */
+  /* global.css already releases the height="415" attribute so the inline
+     player is 16:9. Repeat it here so the small pinned frame stays 16:9 too. */
   .prose .pbi-pod-stage.is-pinned .pbi-pod-frame iframe {
     margin: 0;
     display: block;
@@ -354,6 +353,10 @@
       frame.appendChild(iframe);
 
       // The IFrame API needs an id and enablejsapi to take control of the embed.
+      // Set the referrer policy BEFORE rewriting src. That reload is a new
+      // embed request, and YouTube answers Error 153 when it arrives with no
+      // Referer (the origin= parameter then also fails its check).
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       if (!iframe.id) iframe.id = 'pbi-pod-player-' + videoId;
       var src = iframe.getAttribute('src');
       if (src.indexOf('enablejsapi=') === -1) {
