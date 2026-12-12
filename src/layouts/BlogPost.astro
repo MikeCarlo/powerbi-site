@@ -7,6 +7,7 @@ import PodcastEpisodeBox from '../components/PodcastEpisodeBox.astro';
 import Promo from '../components/promo/Promo.astro';
 import { episodeNumberFromTitle, youtubeIdFromBody } from '../utils/podcast-episode';
 import { plainTextExcerpt } from '../utils/schema-helpers';
+import { resolveSocialImage } from '../utils/social-image';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -37,13 +38,15 @@ const hasSeekableTranscript =
 
 const slug = entry.id.replace(/\/index\.mdx?$/, '').replace(/\.mdx?$/, '');
 const articleUrl = `https://powerbi.tips/${slug}/`;
+const siteOrigin = Astro.site?.origin ?? 'https://powerbi.tips';
 
-// Best-effort social image (works for both string paths and imported assets)
-const socialImageUrl = featuredImage
-  ? (typeof featuredImage === 'string'
-      ? `https://powerbi.tips${featuredImage}`
-      : `https://powerbi.tips${base}/images/brand/powerbitips-logo.png`)
-  : `https://powerbi.tips${base}/images/brand/powerbitips-logo.png`;
+// Content images are ImageMetadata (`src` is the built `/_astro/...` path).
+// Posts with no featured image keep the layout's default brand card.
+const socialImage = resolveSocialImage(featuredImage, {
+  site: siteOrigin,
+  base,
+  alt: title,
+});
 
 // Build Article JSON-LD
 const articleJsonLd = {
@@ -64,11 +67,7 @@ const articleJsonLd = {
   ...(authors?.length && {
     author: authors.map((a) => ({ '@type': 'Person', name: a })),
   }),
-  ...(featuredImage && {
-    image: typeof featuredImage === 'string'
-      ? `https://powerbi.tips${featuredImage}`
-      : undefined,
-  }),
+  image: socialImage.url,
   ...(categories?.length && { articleSection: categories }),
   ...(tags?.length && { keywords: tags.join(', ') }),
 };
@@ -170,20 +169,12 @@ const allJsonLd = [
   title={`${title} | PowerBI.tips`}
   description={metaDescription}
   jsonLd={allJsonLd}
+  ogType="article"
+  ogImage={featuredImage ? socialImage.url : undefined}
+  ogImageAlt={featuredImage ? socialImage.alt : undefined}
+  ogImageWidth={featuredImage ? socialImage.width : undefined}
+  ogImageHeight={featuredImage ? socialImage.height : undefined}
 >
-  <head>
-    <!-- Page-level overrides for social cards (use the post featured image when available) -->
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content={articleUrl} />
-    <meta property="og:title" content={`${title} | PowerBI.tips`} />
-    <meta property="og:description" content={metaDescription} />
-    <meta property="og:image" content={socialImageUrl} />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${title} | PowerBI.tips`} />
-    <meta name="twitter:description" content={metaDescription} />
-    <meta name="twitter:image" content={socialImageUrl} />
-  </head>
   <article class="max-w-none space-y-6 text-[1.05rem] leading-relaxed">
     <h1 class="text-4xl font-semibold tracking-tight text-neutral-900">{title}</h1>
     

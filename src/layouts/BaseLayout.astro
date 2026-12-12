@@ -2,14 +2,34 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { resolveSocialImage } from '../utils/social-image';
 
-const { title = 'PowerBI.tips', description = 'PowerBI.tips blog and resources.', fullWidth = false, jsonLd, noindex = false } = Astro.props;
+const {
+  title = 'PowerBI.tips',
+  description = 'PowerBI.tips blog and resources.',
+  fullWidth = false,
+  jsonLd,
+  noindex = false,
+  ogType = 'website',
+  ogImage,
+  ogImageAlt,
+  ogImageWidth,
+  ogImageHeight,
+} = Astro.props;
 
 const canonicalUrl = Astro.url;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const siteOrigin = Astro.site?.origin ?? 'https://powerbi.tips';
 
-// Default share image (used for OG/Twitter when a page doesn't provide a specific image)
-const defaultOgImage = `https://powerbi.tips${base}/images/brand/powerbitips-logo.png`;
+// One share image for the document <head>. Callers pass a featured image;
+// everything else uses the 1200×630 brand card.
+const socialImage = resolveSocialImage(ogImage, {
+  site: siteOrigin,
+  base,
+  alt: ogImage ? ogImageAlt : undefined,
+  width: ogImageWidth,
+  height: ogImageHeight,
+});
 
 // Default Organization + WebSite schema (included on every page)
 const orgSchema = {
@@ -67,18 +87,22 @@ const webSiteSchema = {
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="PowerBI.tips" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl.toString()} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={defaultOgImage} />
+    <meta property="og:image" content={socialImage.url} />
+    {socialImage.width && <meta property="og:image:width" content={String(socialImage.width)} />}
+    {socialImage.height && <meta property="og:image:height" content={String(socialImage.height)} />}
+    <meta property="og:image:alt" content={socialImage.alt} />
 
     <!-- X / Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@PowerBITips" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={defaultOgImage} />
+    <meta name="twitter:image" content={socialImage.url} />
+    <meta name="twitter:image:alt" content={socialImage.alt} />
 
     <!-- Hints to crawlers about core sitemaps -->
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
