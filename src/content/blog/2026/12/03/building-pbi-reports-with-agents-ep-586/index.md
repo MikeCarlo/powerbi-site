@@ -1,6 +1,6 @@
 ---
 title: "Building PBI reports with Agents - Ep.586"
-date: "2026-12-04"
+date: "2026-12-03"
 authors:
   - "Mike Carlo"
   - "Tommy Puglia"
