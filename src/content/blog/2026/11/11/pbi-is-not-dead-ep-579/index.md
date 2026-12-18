@@ -1,5 +1,5 @@
 ---
-title: "PBI is (not) Dead - Ep.579"
+title: "Is Power BI Dead? It Has Evolved (Ep. 579)"
 date: "2026-11-11"
 authors:
   - "Mike Carlo"
@@ -16,6 +16,26 @@ tags:
   - "Certified reports"
   - "R and Python visuals"
 excerpt: "Is Power BI dead now that Fabric and agents have arrived? Mike Carlo and Tommy Puglia argue it has evolved instead, with the semantic model as its core, and they cover the retirement of R and Python visuals and Fabric's place in the Gartner data integration quadrant."
+metaDescription: "Is Power BI dead? Mike and Tommy say it evolved, with the semantic model at its core. They also cover R and Python visuals retiring in May 2027. Ep. 579."
+tldr: "Mike and Tommy answer whether Power BI is dead and say it evolved, with the semantic model at its core serving reports, Excel, and apps. They also cover R and Python visuals retiring in May 2027 and certification for apps."
+faq:
+  - q: "Is Power BI dead?"
+    a: "No, say Mike and Tommy: it has evolved. Tommy says Power BI is an ecosystem of Power Query, DAX, security, business logic, and reports, not only visuals, and that it has changed but is not dead. He adds that if you think of Power BI as it was in 2017, it is gone, but the core of what it is and its purpose stay the same."
+  - q: "What is at the core of Power BI?"
+    a: "The semantic model, according to both hosts. Tommy calls DAX and the semantic model the heartbeat of Power BI, and says to check whether the semantic model is still relevant if you ask whether Power BI is alive. Mike says Power BI was great because of its semantic model, not because of its reporting, and both agree the semantic model is Power BI."
+  - q: "How has the semantic model changed with Fabric?"
+    a: "It serves far more than Power BI reports. Mike says it now serves Power BI reports, Rayfin apps, explorations, paginated reports, Excel analysis, and third-party apps through a query API. Tommy notes that before Fabric, a semantic model was the last step of the data journey, used mainly for Power BI reporting, and agrees it now has more use cases."
+  - q: "Will Power BI reports be replaced by Fabric apps and other tools?"
+    a: "Partly, in Mike's view. He expects other ways to interact with data, such as explorations, Excel analysis, and Rayfin apps, to gradually weaken the reporting layer, though they all still use the semantic model. Tommy says where people look for a number they trust will most likely still be a Power BI report, and that reporting may not keep the growth it had over the past 10 years."
+  - q: "Can a Fabric app be certified like a Power BI report?"
+    a: "Mike says yes, you will want to certify Rayfin apps. Tommy defines certified as something verified for trustworthiness that passes change control and serves as the source of truth for a set of metrics, and lists an owner, a verification process, and support. Mike sees certification as mattering most for content distributed to a wide audience. Microsoft Learn describes certification as a review by authorized reviewers against the organization's quality standards."
+related:
+  - label: "Microsoft Learn: Promote and certify Power BI content with endorsement"
+    url: "https://learn.microsoft.com/power-bi/collaborate-share/service-endorsement-overview"
+  - label: "Microsoft Learn: Create and use R visuals in Power BI (R and Python visuals retirement)"
+    url: "https://learn.microsoft.com/power-bi/visuals/service-r-visuals"
+  - label: "The App Revolution (Ep. 578)"
+    url: "/2026/11/06/the-app-revolution-ep-578/"
 featuredImage: "./assets/featured.png"
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 8 Mistakes I made to Start Learning Power BI
+title: "Is Power BI Hard to Learn? 8 Mistakes I Made Starting Out"
 excerpt: If you want to start learning Power BI, or are looking to improve your skills,
   there are lots of areas you can start. However, learning itself is a sk...
 date: '2022-02-10'
@@ -10,11 +10,36 @@ categories:
 tags:
 - power-bi
 featuredImage: ./assets/featured.png
+metaDescription: "Is Power BI hard to learn? Eight mistakes made when starting out, from learning too narrow or too broad to rushing DAX, and the lesson from each one."
 ---
 
 If you want to start learning Power BI, or are looking to improve your skills, there are lots of areas you can start. However, learning itself is a skill. When I started out, I had a few things that slowed down my progress. These are eight common mistakes that I made when I started my journey of Power BI, and the lessons I learned along the way!
 
 ![note with the text "never stop learning" written on it](https://powerbitips03.blob.core.windows.net/blobpowerbitips03/wp-content/uploads/2022/02/nsl.png)
+
+## Is Power BI hard to learn?
+
+**TL;DR.** Power BI can feel easy at first, then harder once you see how much it covers. This post lists eight mistakes made when starting out: learning too narrow or too broad, saying yes to every request, skipping IT practices and fundamentals, going too fast in DAX, ignoring best practices, and not asking for help.
+
+### What are the most common mistakes when learning Power BI?
+
+The eight in this post are: focusing on learning too narrow an area, trying to learn everything, saying yes to every request, not understanding enough about IT practices, starting too advanced instead of with fundamentals, going too fast in DAX, ignoring best practices, and learning without asking for help.
+
+### Should I learn all of Power BI or specialize?
+
+Both, in order. The advice is to see the bigger picture and learn the fundamentals of each stage first, including Power Query, DAX, the data model, the Power BI service, and governance, aiming for at least level 4 or 5 in each area of the [Power BI skills matrix](/2021/02/11/power-bi-skills-matrix/). Then find your niche and go deep in the areas you enjoy most.
+
+### Why is DAX hard to learn?
+
+The post says DAX is extremely hard, and that it works differently from anything the author had used before. The worst case is writing incorrect DAX without knowing it, so users keep reporting wrong numbers and stop trusting the report. The first fix when struggling is to check that the model follows best practices, since that is often the cause of DAX issues.
+
+### Why do fundamentals and best practices matter in Power BI?
+
+Diving straight into advanced techniques skips the basics that explain why something works, such as why long text keys are replaced with integers. Ignoring modeling standards such as a [star schema](https://learn.microsoft.com/power-bi/guidance/star-schema) leads to hours spent in DAX and reports that break as data grows. Microsoft's [Power BI guidance](https://learn.microsoft.com/power-bi/guidance/) is the resource the post recommends.
+
+### Where can I get help learning Power BI?
+
+The post points to the Power BI community: the community forum for specific questions you are stuck on, user groups with monthly meetings, and communities on Reddit, Twitter, and LinkedIn. It also suggests learning the basics of IT practices such as DevOps, releases, and DEV, TEST, and PROD environments, and asking your IT department how your organization handles them.
 
 * * *
 
