@@ -1,5 +1,5 @@
 ---
-title: "PBI Desktop Bridge Tips – Ep.556"
+title: "Power BI Desktop Bridge Tips for Agents (Ep. 556)"
 date: "2026-08-20"
 authors:
   - "Mike Carlo"
@@ -17,6 +17,24 @@ tags:
   - "PBIR"
 excerpt: "You will learn how the Power BI Desktop Bridge differs from its CLI, why a measure list produces a different page every time, and how to lock a spec before an agent builds anything. Mike Carlo and Tommy Puglia also cover the unsaved-state trap that lets a reload wipe edits still open in Desktop."
 featuredImage: "./assets/featured.png"
+metaDescription: "How Power BI Desktop Bridge differs from its CLI, why to save before an agent reloads, and how a locked spec stops a new page design every run. Ep. 556."
+tldr: "Power BI Desktop Bridge is a local API inside Desktop, and the CLI is what an agent calls. Mike and Tommy explain why you save before any reload, and why a stakeholder meeting spec beats giving an agent a measure list."
+faq:
+  - q: "What is the Power BI Desktop Bridge?"
+    a: "It is a local server running inside the Power BI Desktop process that lets agents and external tools work with an open Desktop window. Microsoft Learn describes a named pipe on the machine, JSON-RPC 2.0, no remote access, and a separate pipe for each open Desktop window. The setting is Enable external tool access to Power BI Desktop through secure local APIs, under File, Options and settings, Options, Security, and Learn says it is on by default. Mike Carlo uses the bridge as his primary way to build reports, with the modeling MCP server for the semantic model."
+  - q: "What is the difference between the Desktop Bridge and the Desktop Bridge CLI?"
+    a: "The bridge is the API inside Desktop. The CLI is an npm package that wraps the bridge so an agent knows how to call its methods, and the documentation points to it as the easiest place to start. Tommy Puglia's point is that almost nobody should type those commands by hand: the CLI exists so the agent can call them. Because the protocol is methods with inputs and outputs, another client, such as a Python one on a machine without Node, could talk to the same server."
+  - q: "What can an agent do through the Desktop Bridge?"
+    a: "The hosts walk through four methods: the manifest, application state (which file is open and whether it has unsaved changes), a PNG screenshot of one report page, and a reload of the file from disk. The agent edits the PBIR files on disk, and the bridge is how the open Desktop window reloads those files and screenshots the page. That is why this workflow still needs Power BI Desktop running."
+  - q: "Why should I save in Power BI Desktop before an agent reloads the report?"
+    a: "Desktop keeps your clicks in memory, and the PBIR files on disk stay as they were until you save. If the agent edits PBIR and reloads while you still have unsaved work, that work is gone. Application state tells you whether the open file is saved. Tommy Puglia had Claude write a batch file that stops and tells him to save before it reloads and takes screenshots."
+  - q: "Why does the same prompt build a different report page every time?"
+    a: "A measure list is an inventory of what the model can show, not a requirement. Tommy Puglia sent the same prompt against the same data twice and got a different design each time. His fix is to start from the stakeholder meeting transcript, lock a spec, and run Microsoft's three report skills: planning locks the spec, design chooses the pages and charts, and authoring builds the file and verifies what rendered."
+related:
+  - label: "Microsoft Learn: What is the Power BI Desktop Bridge?"
+    url: "https://learn.microsoft.com/power-bi/developer/agentic/power-bi-desktop-bridge-overview"
+  - label: "Power BI Desktop Bridge (Ep. 552)"
+    url: "/2026/08/06/power-bi-desktop-bridge-ep-552/"
 ---
 
 Two weeks after the August 6 episode, Power BI Desktop Bridge has moved from an announcement into the way Tommy Puglia and Mike Carlo are actually building reports. This conversation is the part they learned in daily use: which piece is the API, which piece is the CLI, and why the same prompt keeps designing a different page.
