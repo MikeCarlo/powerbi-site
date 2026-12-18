@@ -1,5 +1,5 @@
 ---
-title: "Manually Enter Data"
+title: "How to Manually Enter Data in Power BI Desktop"
 date: "2016-04-13"
 authors:
   - "Mike Carlo"
@@ -11,9 +11,34 @@ tags:
   - "Tutorial"
 excerpt: "Learn how to manually enter data directly into Power BI Desktop to create small tables for your visualizations without needing external files."
 featuredImage: "./assets/featured.png"
+metaDescription: "How to use Enter Data in Power BI Desktop to type a small table by hand, load it into the model, and build visuals, plus why numbers get summed by default."
 ---
 
 There are often times when you need a small data set in order to make a visual behave exactly how you want it to. This may mean you need a small table to represent a range of numbers or text values.
+
+## How do I manually enter data in Power BI?
+
+**TL;DR.** Select Enter Data on the Home ribbon in Power BI Desktop, type your rows into the Create Table window, rename the columns and table, and select Load. Use it when you need a small table of numbers or text values to make a visual behave the way you want.
+
+### How do I use Enter Data in Power BI Desktop?
+
+Select Enter Data on the Home ribbon to open the Create Table window. Click the first cell and type, press Enter to move to the next row, double-click a column name to rename it, select the * symbol to add a column, and set the table name in the Name box at the bottom left. Microsoft Learn also notes that you can copy part of a workbook or web page and paste it in. See [Enter data directly into Power BI Desktop](https://learn.microsoft.com/power-bi/connect-data/desktop-enter-data-directly-into-desktop).
+
+### Should I select Load or Edit after entering data?
+
+Load brings the table into the model as it is. Edit opens the Power Query editor, which is useful for changing the data types of each column or adding calculated columns. This tutorial selects Load.
+
+### Why does my entered data show fewer rows in a table visual?
+
+Number columns are summarized. In this tutorial six rows were entered, but the table visual shows five, because Sales is a number column with a default summarization of Sum, so the two Brazil rows of 500 and 100 appear as one Brazil row of 600. To check it, select the column and look at Default Summarization on the Modeling ribbon.
+
+### How do visuals filter each other with manually entered data?
+
+Selecting a data point in one visual filters the other visuals on the page. In the tutorial, selecting Brazil in the doughnut chart filters the table to only the Brazil rows. Holding Ctrl lets you select multiple items inside one visual, and clicking another visual clears the selection.
+
+### Can I edit an Enter Data table in the Power BI service?
+
+No. Microsoft Learn says that to update, add, or delete data in a table created with Enter Data, the changes must be made in Power BI Desktop and published, and cannot be made directly from the Power BI service.
 
 ## Resources for this Tutorial
 

@@ -1,5 +1,5 @@
 ---
-title: "Analyze in Excel – the Advanced Method"
+title: "Analyze in Excel: Build a Live Connected Excel Report"
 excerpt: "A common ask from users is the ability to view data related to visuals in excel. While there is an option to export data, the format is often unfriend..."
 date: "2020-07-22"
 authors:
@@ -9,11 +9,36 @@ categories:
 tags:
   - "power-bi"
 featuredImage: "./assets/featured.png"
+metaDescription: "How to build a branded Excel report on a live connection to a Power BI semantic model, set it to refresh on open, and add a download button to the report."
 ---
 
 A common ask from users is the ability to view data related to visuals in excel. While there is an option to export data, the format is often unfriendly and has limitations. What’s more, this data becomes disconnected and is not updated if a user looks at after the data is refreshed.
 
 This post will explore a way to add a pre-built excel report that can be designed in advance with company branding and advanced features or VBA. Additionally, it will be linked to the report’s data model via live connect. This means it will continue updating if reopened, as well as maintaining Row Level Security.
+
+## How do I build a live connected Excel report with Analyze in Excel?
+
+**TL;DR.** Connect Excel to a published Power BI semantic model with Analyze in Excel, design a branded PivotTable report with slicers, and set it to refresh when opened. Host the file in SharePoint and add a download button to the Power BI report, so users get an Excel report that stays connected and keeps row-level security.
+
+### What is Analyze in Excel in Power BI?
+
+Analyze in Excel connects an Excel workbook to a Power BI semantic model through a live connection. You can open the report in the Power BI service, select the ellipsis, and select Analyze in Excel, or use Get Data, From Power BI dataset in Excel. The post describes the first route downloading an Office Data Connection (.odc) file that tells Excel how to connect. Microsoft Learn covers the current options in [Create Excel workbooks with refreshable Power BI data](https://learn.microsoft.com/power-bi/collaborate-share/service-analyze-in-excel).
+
+### Why use a live connected Excel report instead of exporting data?
+
+An export is often unfriendly in format, has limitations, and becomes disconnected, so it does not update after the data refreshes. A live connected Excel file can be designed in advance with company branding, preset filters, slicers, and features such as VBA and macros, and it keeps updating from the model. Users sign in with their Office account, and row-level security still applies.
+
+### Can I use implicit measures in an Analyze in Excel PivotTable?
+
+No. The PivotTable is an OLAP PivotTable, and only explicit measures can go in its Values area. Unlike Power BI, you cannot drag a numeric column into Values and pick a summarization. You can use dimensions from several tables in one PivotTable, and the model's relationships are respected.
+
+### How do I make the Excel report refresh when it opens?
+
+In Excel, go to the Data tab and select Queries and Connections. Right-click the query, usually one that starts with pbiazure://, select Properties, and enable Refresh data when opening the file. Microsoft Learn describes refreshing connected PivotTables and tables in [Design refreshable reports in Excel with Power BI data](https://learn.microsoft.com/power-bi/collaborate-share/service-analyze-power-bi-datasets-excel).
+
+### How do I add a download button for the Excel report in Power BI?
+
+Upload the Excel file to SharePoint, download it from there, and copy the download link from your browser's downloads page. In Power BI Desktop, insert an image from the Insert tab, turn on Action in the visualizations pane, set the type to Web URL, and paste the link. When users select the button, the file downloads, and they sign in and enable content to use the live connection.
 
 ## End Result
 
