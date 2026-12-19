@@ -334,7 +334,7 @@ Full verbatim transcript — click any timestamp to jump to that moment:
 
 <a href="https://www.youtube.com/watch?v=_M76iPs9MtE&t=2506s" target="_blank">41:46</a> And I think to me there's this moment of when people know what they want, you can give them a report. But if people don't know what they want, it's a lot harder to give them a report.
 
-<a href="https://www.youtube.com/watch?v=_M76iPs9MtE&t=2518s" target="_blank">41:58</a> Yeah, oh my God, right. I feel like I'm doing a lot more of building a table in Paginated Report Builder to let people export data so they can just get access to information, as opposed to looking at how insightful the information is.
+<a href="https://www.youtube.com/watch?v=_M76iPs9MtE&t=2518s" target="_blank">41:58</a> Yeah, oh my goodness, right. I feel like I'm doing a lot more of building a table in Paginated Report Builder to let people export data so they can just get access to information, as opposed to looking at how insightful the information is.
 
 <a href="https://www.youtube.com/watch?v=_M76iPs9MtE&t=2531s" target="_blank">42:11</a> How do I walk away from this report and take action? Sometimes you don't have that. Sometimes you have people that are consuming your data that they're not there yet. I think there's also a part of this that's a bit of a data culture thing, right?
 
