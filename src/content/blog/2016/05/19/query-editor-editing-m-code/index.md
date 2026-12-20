@@ -1,15 +1,40 @@
 ---
-title: "Query Editor – Editing M Code"
+title: "How to Edit and Copy M Code in Power Query"
 excerpt: "Learn how to copy and paste queries to and from the Query Editor using the Advanced Editor. Master the M language to share and model your Power BI data."
 date: "2016-05-19"
 authors: ["Mike Carlo"]
 categories:
   - "Building Reports"
 tags: ["Power Query", "M Language", "Query Editor", "Tutorial"]
+metaDescription: "How to view the M code behind Power Query steps in the Advanced Editor, copy it, and paste it into a blank query to duplicate a query in Power BI."
 featuredImage: "./assets/featured.png"
 ---
 
 In this tutorial we'll learn how to copy and paste queries to and from the Query Editor. When your working in Power BI Desktop often you will need to share and model the data before it can be applied to the visual. In my experience you'll need to add a calculated column or break out a date such as 1/5/2016 into the Year 2016 or Month 01, components to properly display a visual.
+
+## How do I view and copy M code in Power Query?
+
+**TL;DR.** Every button you press in the Power Query editor adds an Applied Step, and each step writes M code. Open the Advanced Editor from the View ribbon to see that code, copy it, then paste it into the Advanced Editor of a new blank query to make an identical copy of the query.
+
+### What is M code in Power Query?
+
+M is the Power Query formula language. In this tutorial, every time you press a button on the query editor ribbon, Power Query generates an Applied Step, and each step writes a line of M code that transforms the data as it loads. The example query has seven steps, from Source to Changed Type1. See the [Power Query M formula language reference](https://learn.microsoft.com/powerquery-m/) on Microsoft Learn.
+
+### How do I open the Advanced Editor in Power BI?
+
+Open the Power Query editor, select the View ribbon, and select Advanced Editor. The window shows the M code behind the Applied Steps. Microsoft Learn says you can use [the advanced editor](https://learn.microsoft.com/power-query/power-query-ui#the-advanced-editor) to observe the code Power Query creates with each step or to write your own shaping code, and that it indicates whether your code is free of syntax errors.
+
+### How do I copy a query's M code into a new query?
+
+In the Advanced Editor, select all the code and copy it with Ctrl+C, then select Done. Create a new query from the Home ribbon with New Source, scroll to the bottom of the list, and select Blank Query. Open the Advanced Editor on the blank query, paste the code, and select Done. The new query loads with the same steps, so you now have two identical queries.
+
+### Why does an applied step name have #" " around it in M code?
+
+A step name that contains a space is wrapped in #" and ". For example, the step Filtered Rows appears in the Advanced Editor as #"Filtered Rows". If you rename the step to FilteredRows, with no space, the name needs no hashtag or quotation marks.
+
+### Why would I copy and paste M code?
+
+Copying M code is a quick way to duplicate a query and its transformation steps. The tutorial also notes that when you want to make a function, you do so in the Advanced Editor, where you can modify the code directly.
 
 ## Getting Started
 
