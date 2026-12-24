@@ -80,6 +80,14 @@ export const rayfinGames: RayFinGame[] = [
     description:
       'A daily round of three This or That questions. Pick a side, see how everyone voted, and come back tomorrow for a fresh set.',
   },
+  {
+    slug: 'fabcraft',
+    title: 'fabCraft',
+    url: 'https://mikecarlo.github.io/fabCraft/',
+    genre: 'Real-time strategy',
+    description:
+      'A Warcraft II-inspired browser RTS themed around Microsoft Fabric and Power BI. Lead the Order of OneLake against the Shadow Silo. Playable on desktop and mobile with no install.',
+  },
 ];
 
 export const IFRAME_ALLOW = ['autoplay', 'fullscreen', 'gamepad'];
