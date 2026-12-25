@@ -1,5 +1,5 @@
 ---
-title: "Composite Models Review – Ep. 403"
+title: "What Is a Composite Model in Power BI? Pros and Cons (Ep. 403)"
 date: "2025-03-05"
 authors:
   - "Mike Carlo"
@@ -15,6 +15,26 @@ tags:
   - "Power BI"
   - "Microsoft Fabric"
 excerpt: "Mike and Tommy dive deep into composite models in Power BI, reviewing how they work and when to use them. They also cover the new Spark connector for Fabric Data Warehouse now in public preview."
+metaDescription: "What is a composite model in Power BI? Mike and Tommy explain islands, performance and accuracy risks, and why they favor lakehouses in Fabric. Ep. 403."
+tldr: "Mike and Tommy review composite models in Power BI: models that mix connection modes, such as import plus DirectQuery over a semantic model. They warn about slow cross-island queries, wrong numbers, and lost lineage, and prefer lakehouses in Fabric."
+faq:
+  - q: "What is a composite model in Power BI?"
+    a: "A model that uses two different connection modes. Mike explains that a model can load some data in import mode and connect to another semantic model with DirectQuery over Analysis Services, and those separate connection methods are called islands. Tommy adds that a composite model needs an existing model plus another source. Microsoft Learn defines a composite model as one whose tables use different storage modes."
+  - q: "Why can composite models be slow?"
+    a: "Because one visual can run several queries. Mike says a visual on a single semantic model normally sends one query, but in a composite model one visual may make multiple queries, and filters passed between islands are bundled into a text string. If a normal visual takes about 300 milliseconds, two or three queries can push that toward almost a second."
+  - q: "Can composite models return wrong numbers?"
+    a: "They can, in Tommy's experience. He remembers connecting two semantic models and writing a DAX measure that filtered the live semantic model side and aggregated on the import side, and the number was not right because filtering works differently. He says composite models do not behave like a normal imported model, and many of those nuances are not spelled out."
+  - q: "Should composite models be used with certified semantic models?"
+    a: "Both hosts are cautious. Tommy says composite models are not acceptable in a certified space because they will not perform well, and that lineage changes with a composite model, so you lose sight of what was built downstream. He would make composite models approval only in managed self-service, and Mike says a one-off request should not change a certified model."
+  - q: "What is a reasonable use case for a composite model?"
+    a: "Small additions, such as what-if parameters. Mike points to Kevin Arnold's talk and says adding small what-if parameter tables to an existing model, to dial measures up and down, is a reasonable use case because very little data is added. Mike also describes carving a smaller mini model out of a large master model, while staying cautious about opening composite models to others."
+related:
+  - label: "Microsoft Learn: Use composite models in Power BI"
+    url: "https://learn.microsoft.com/power-bi/transform-model/desktop-composite-models"
+  - label: "Microsoft Learn: Composite model guidance in Power BI Desktop"
+    url: "https://learn.microsoft.com/power-bi/guidance/composite-model-guidance"
+  - label: "Composite Models vs Reusable Datasets (Ep. 460)"
+    url: "/2025/09/19/composite-models-vs-reusable-datasets-ep-460/"
 featuredImage: "./assets/featured.png"
 ---
 
