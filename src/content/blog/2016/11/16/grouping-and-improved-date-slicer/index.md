@@ -38,7 +38,7 @@ It helps when a chart has too many bars. The post points out that when the large
 
 In the October update of PowerBI Desktop we were given a number of really useful features, ranging from a new Date Slicer, Grid lines, Grouping, Binning, Top N Filters, and R-powered custom visuals.  For the full release on the October 2016 software release you can read more [here](https://powerbi.microsoft.com/en-us/blog/power-bi-desktop-october-feature-summary/).
 
-For those of you who have followed my site you already know that I absolutely love the ability to create R-visuals within PowerBI.  If you want to learn more you can read the R script tutorials [here](http://powerbi.tips/tag/r/).
+For those of you who have followed my site you already know that I absolutely love the ability to create R-visuals within PowerBI.  If you want to learn more you can read the R script tutorials [here](https://powerbi.tips/tag/r/).
 
 As I’ve been exploring this October release of Power BI Desktop two features have really stood out.  First, the ability to use the [Date Slicer](https://powerbi.microsoft.com/en-us/blog/power-bi-desktop-october-feature-summary/#dateSlicer) and second the new feature of [Grouping for Bar Charts](https://powerbi.microsoft.com/en-us/blog/power-bi-desktop-october-feature-summary/#grouping).  In my daily work flow I have struggled in the past with solutions which are now solved.
 
@@ -98,7 +98,7 @@ Enough babbling, let’s get to the tutorial.
 
 Open up PowerBI Desktop, Click the **Get Data** button on the **Home** ribbon and select **Blank** **Query****.**  Click **Connect** to open the Query Editor.  Click **Advanced** **Editor** on the **View** ribbon.  While in the Advanced Editor paste the following code into the editor window, click **Done** to complete the data load.
 
-_Note: If you need some more help loading the data follow this tutorial about [loading data using the Advanced Query Editor](http://powerbi.tips/2016/05/query-editor-editing-m-code/).  This tutorial teaches you how to copy and paste M code into the Advanced Editor._
+_Note: If you need some more help loading the data follow this tutorial about [loading data using the Advanced Query Editor](https://powerbi.tips/2016/05/query-editor-editing-m-code/).  This tutorial teaches you how to copy and paste M code into the Advanced Editor._
 
 ```powerquery
 let

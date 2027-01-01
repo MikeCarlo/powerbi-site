@@ -16,12 +16,12 @@ tags:
   - "Microsoft Fabric"
   - "Copy Job"
   - "SSMS"
-excerpt: "Mike and Tommy explore how data modeling changes when your source data comes from event-driven systems rather than traditional transactional databases. They discuss the shift from state-based to event-based thinking and what it means for semantic models."
+excerpt: "Mike and Tommy talk with Chris from the Microsoft CAT team about data modeling in event-driven architectures. They cover acting on data in motion, enriching events as they arrive, and building semantic models on Eventhouse."
 metaDescription: "How does data modeling change in event-driven architectures? Guest Chris explains acting on data in motion, enriching events, and semantic models. Ep. 471."
 tldr: "Guest Chris from the Microsoft CAT team joins Mike and Tommy to explain event-driven architectures: acting on data in motion. He covers enriching events as they arrive, deferring star schema modeling, and semantic models on Eventhouse."
 faq:
   - q: "What is an event-driven architecture?"
-    a: "An architecture built to act on data in the moment it is generated. Chris compares it to the hot path of a Lambda architecture, where data keeps arriving and is only powerful for a short window, such as 5, 15 or 20 minutes. He uses a car dashboard as an analogy: it shows your current speed as you drive, rather than reporting afterward how fast you went."
+    a: "An architecture built to act on data in the moment it is generated. Chris from the Microsoft CAT team compares it to the hot path of a Lambda architecture, where data keeps arriving and is only powerful for a short window, such as 5, 15 or 20 minutes. He uses a car dashboard as an analogy: it shows your current speed as you drive, rather than reporting afterward how fast you went."
   - q: "How does data modeling change with event-driven data?"
     a: "The modeling can be deferred. Chris says the key focus in an event-driven architecture is consuming the data and keeping it in motion, enriching or contextualizing it as needed. Building the star schema for reports can come later, or be generated on the fly with a materialized view in Eventhouse, instead of going through a large modeling exercise up front."
   - q: "Does event-driven always mean high-volume streaming like IoT?"
@@ -40,7 +40,7 @@ related:
 featuredImage: "./assets/featured.png"
 ---
 
-When your data arrives as a stream of events rather than a snapshot of state, everything about modeling changes. Mike and Tommy discuss the architectural shift to event-driven systems and what BI developers need to understand about modeling on top of them.
+Event-driven architectures are about acting on data in motion, when data becomes available, instead of waiting for a scheduled load. Mike and Tommy talk with Chris from the Microsoft CAT team about enriching events as they arrive and using semantic models on top of Eventhouse.
 
 <iframe 
   width="100%" 
@@ -64,42 +64,39 @@ When your data arrives as a stream of events rather than a snapshot of state, ev
 
 ## Main Discussion
 
-### State vs. Events
+### Acting on Data in Motion
 
-Traditional BI models are built on **state**: what does the database look like right now? Event-driven systems capture **what happened**: every change, action, and occurrence as an immutable record.
+Chris compares an event-driven architecture to the hot path of a Lambda architecture: data keeps arriving, and it is most useful while it is happening. His example is a car dashboard that shows your current speed as you drive, rather than a report afterward about how fast you went.
 
-- **State-based**: Customer table has current address, current balance
-- **Event-based**: Address changed event, payment received event, order placed event
+Not every event is high-volume streaming. Chris calls continuously streaming cases, such as manufacturing lines, Ferraris. Slower cases, such as a file arriving in a lakehouse or in Azure storage, are valuable too, and he calls those bicycles.
 
-### Why It Matters for BI
+### Enriching Events as They Arrive
 
-When your lakehouse ingests event streams:
-- **Fact tables become event logs** rather than transaction summaries
-- **Slowly changing dimensions** are naturally captured (every change is an event)
-- **Time becomes central** — every fact has a precise timestamp
-- **Aggregation patterns change** — you're often counting events, calculating durations between events, or deriving state from event sequences
+- Consume the data and keep it in motion.
+- Contextualize or enrich an event as it arrives, using reference data from a data warehouse or lakehouse.
+- Build the star schema for reports later, generate it on the fly with a materialized view in Eventhouse, or use the data in its current form.
 
-### Modeling Challenges
+### Loading Data When Files Arrive
 
-- **Deriving current state from events** — You need to "replay" or aggregate events to get the latest snapshot
-- **Volume** — Event streams generate far more data than state snapshots
-- **Schema evolution** — Event schemas change over time; your model needs to handle that
-- **Deduplication** — Events can be delivered more than once
+Chris describes continuous ingestion: subscribe to an Azure storage account, and new files load into Eventhouse automatically, without pipelines or notebooks. In his demo, a Power BI report on top of a semantic model can update within a few seconds after a file is added to the storage account. Triggered steps avoid the delays built into scheduled loads.
 
-### Practical Patterns
+### Semantic Models on Eventhouse
 
-- Use **materialized views** or **lakehouse tables** to pre-aggregate events into state
-- Build **both**: an event-level fact table for detailed analysis and a derived state table for standard reporting
-- **Partition by time** — event data naturally partitions by date/hour
-- **Star schema still works** — but your facts are events and your dimensions may need point-in-time awareness
+Chris says semantic models can work on top of streaming data. Options discussed include:
+
+- **DirectQuery on Eventhouse**: query the streaming data directly. Chris cautions that Kusto is a different engine and advises being careful with joins; one larger table can avoid joins.
+- **Combine hot and cold data**: keep recent data hot and move the rest to a cold path store, such as a lakehouse, for dimensional modeling.
+- **Decide how long to keep data hot**: that depends on the business requirements of the scenario.
+
+Chris describes the semantic model as the glue that brings these pieces together.
 
 ### Reference
 
-- [Event-Driven Architecture Style — Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven)
+- [Event-Driven Architecture Style: Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven)
 
 ## Looking Forward
 
-As more organizations adopt streaming data patterns (IoT, microservices, real-time apps), BI developers will increasingly model on top of event-driven sources. Understanding the difference between state and events—and knowing when to materialize one from the other—becomes a core skill.
+Chris describes KQL as another tool alongside DAX for working with data in motion, and says this does not mean starting over; the two approaches can be combined. The closing takeaway is to think about event-driven architectures not only as high-volume streaming, but also as a way to reduce the time it takes to process and load data.
 
 ## Episode Transcript
 

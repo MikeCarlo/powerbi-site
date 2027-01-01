@@ -20,7 +20,7 @@ metaDescription: "What is semantic modeling on the web? Microsoft PM Emily expla
 tldr: "Microsoft PM Emily joins Mike and Tommy as web modeling goes generally available: editing and creating Power BI semantic models in the browser, which helps Mac users and quick changes. They cover viewing and editing modes, XMLA tools, and version history."
 faq:
   - q: "What is semantic modeling on the web in Power BI?"
-    a: "It lets you edit semantic models in the Power BI service in the browser. Emily says the goal is an extra place to make modeling changes that were previously done in the model view in Power BI Desktop, bringing functional parity to the web. She says it is useful for Mac users, for people who prefer the web, and for small changes without launching Desktop, saving and republishing."
+    a: "It lets you edit semantic models in the Power BI service in the browser. Emily, a Microsoft PM, says the goal is an extra place to make modeling changes that were previously done in the model view in Power BI Desktop, bringing functional parity to the web. She says it is useful for Mac users, for people who prefer the web, and for small changes without launching Desktop, saving and republishing."
   - q: "Can I create a new semantic model entirely in the web?"
     a: "Yes. Emily says the web supports creating from scratch: from the create page in the web you can create entirely new semantic models and new reports from more than 100 supported Power Query connectors. She adds that web modeling supports both ad hoc changes and building semantic models on the web, and that Desktop is here to stay."
   - q: "Why are the buttons grayed out when I open a model in the web?"
