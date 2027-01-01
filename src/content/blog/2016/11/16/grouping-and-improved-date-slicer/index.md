@@ -1,6 +1,7 @@
 ---
-title: "Grouping and Improved Date Slicer"
+title: "How to Use the Date Slicer and Grouping in Power BI Desktop"
 excerpt: "In the October update of PowerBI Desktop we were given a number of really useful features, ranging from a new Date Slicer, Grid lines, Grouping, Binni..."
+metaDescription: "How to use the date slicer and grouping in Power BI Desktop: add a slicer on a date field, use Between, Before, After and List modes, and group bars."
 date: "2016-11-16"
 authors:
   - "Mike Carlo"
@@ -11,9 +12,33 @@ tags:
 featuredImage: "./assets/featured.png"
 ---
 
+## How do I use the date slicer and grouping in Power BI?
+
+**TL;DR.** Add a Slicer visual and give it a date field, and Power BI Desktop shows the date slicer, with start and end dates, a time bar, and Between, Before, After and List modes. To group, hold CTRL, select several bars on a bar chart, right-click, and choose Group. Power BI adds a new group field to the legend, and you can rename the group with Edit Groups.
+
+### What is the date slicer in Power BI?
+
+It is a slicer for moving through data over time. The tutorial describes start and end date selectors on the left side, an adjustable time bar at the bottom for quick time adjustments, and a toggle on the right side for the date selection modes Between, Before, After, and List. The post says it will not solve every time-based problem, but it gives report users a quick way to navigate data over time.
+
+### How do I add a date slicer to a report?
+
+Add a Slicer visual from the Visualizations pane and populate it with the Date field. By default, the slicer recognizes that the field is a date and shows the date slicer automatically. Microsoft Learn explains date range slicers in [Create a numeric or date range slicer in Power BI](https://learn.microsoft.com/power-bi/create-reports/desktop-slicer-numeric-range).
+
+### How do I group bars on a bar chart?
+
+Hold CTRL and click the bars you want to group, then right-click one of them and select Group. In the tutorial, Items 1, 2, 3 and 4 are grouped, a new Product (Group) field appears in the Fields list, and that field is added to the legend of the bar chart. Microsoft Learn covers the same steps in [Use grouping and binning in Power BI Desktop](https://learn.microsoft.com/power-bi/create-reports/desktop-grouping-and-binning).
+
+### How do I rename a group in Power BI?
+
+Select the group field, shown as Product (groups) in the tutorial, and choose Edit Groups to open the grouping dialog box. Double-click the group name, type the new name, Special Items in this example, and select OK. The bar chart legend updates to the new name.
+
+### Why is grouping useful on a bar chart?
+
+It helps when a chart has too many bars. The post points out that when the largest bar dwarfs all the small bars, the chart barely tells you anything. Grouping lets you combine items so the story focuses on the important pieces.
+
 In the October update of PowerBI Desktop we were given a number of really useful features, ranging from a new Date Slicer, Grid lines, Grouping, Binning, Top N Filters, and R-powered custom visuals.  For the full release on the October 2016 software release you can read more [here](https://powerbi.microsoft.com/en-us/blog/power-bi-desktop-october-feature-summary/).
 
-For those of you who have followed my site you already know that I absolutely love the ability to create R-visuals within PowerBI.  If you want to learn more you can read the R script tutorials [here](http://powerbi.tips/tag/r/).
+For those of you who have followed my site you already know that I absolutely love the ability to create R-visuals within PowerBI.  If you want to learn more you can read the R script tutorials [here](https://powerbi.tips/tag/r/).
 
 As I’ve been exploring this October release of Power BI Desktop two features have really stood out.  First, the ability to use the [Date Slicer](https://powerbi.microsoft.com/en-us/blog/power-bi-desktop-october-feature-summary/#dateSlicer) and second the new feature of [Grouping for Bar Charts](https://powerbi.microsoft.com/en-us/blog/power-bi-desktop-october-feature-summary/#grouping).  In my daily work flow I have struggled in the past with solutions which are now solved.
 
@@ -73,7 +98,7 @@ Enough babbling, let’s get to the tutorial.
 
 Open up PowerBI Desktop, Click the **Get Data** button on the **Home** ribbon and select **Blank** **Query****.**  Click **Connect** to open the Query Editor.  Click **Advanced** **Editor** on the **View** ribbon.  While in the Advanced Editor paste the following code into the editor window, click **Done** to complete the data load.
 
-_Note: If you need some more help loading the data follow this tutorial about [loading data using the Advanced Query Editor](http://powerbi.tips/2016/05/query-editor-editing-m-code/).  This tutorial teaches you how to copy and paste M code into the Advanced Editor._
+_Note: If you need some more help loading the data follow this tutorial about [loading data using the Advanced Query Editor](https://powerbi.tips/2016/05/query-editor-editing-m-code/).  This tutorial teaches you how to copy and paste M code into the Advanced Editor._
 
 ```powerquery
 let
