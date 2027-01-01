@@ -1,5 +1,5 @@
 ---
-title: "Semantic Modeling on the Web – Ep. 483"
+title: "What Is Semantic Modeling on the Web in Power BI? (Ep. 483)"
 date: "2025-12-10"
 authors:
   - "Mike Carlo"
@@ -16,6 +16,26 @@ tags:
   - "Version History"
   - "Direct Lake"
 excerpt: "Mike and Tommy break down what it means to model semantic models directly in the Power BI service—why it’s a big deal for Mac users, collaboration, and faster iteration. They also highlight version history as a safety net for live edits and discuss how the web experience changes the modeling workflow." 
+metaDescription: "What is semantic modeling on the web? Microsoft PM Emily explains editing and creating Power BI semantic models in the browser, plus version history. Ep. 483."
+tldr: "Microsoft PM Emily joins Mike and Tommy as web modeling goes generally available: editing and creating Power BI semantic models in the browser, which helps Mac users and quick changes. They cover viewing and editing modes, XMLA tools, and version history."
+faq:
+  - q: "What is semantic modeling on the web in Power BI?"
+    a: "It lets you edit semantic models in the Power BI service in the browser. Emily says the goal is an extra place to make modeling changes that were previously done in the model view in Power BI Desktop, bringing functional parity to the web. She says it is useful for Mac users, for people who prefer the web, and for small changes without launching Desktop, saving and republishing."
+  - q: "Can I create a new semantic model entirely in the web?"
+    a: "Yes. Emily says the web supports creating from scratch: from the create page in the web you can create entirely new semantic models and new reports from more than 100 supported Power Query connectors. She adds that web modeling supports both ad hoc changes and building semantic models on the web, and that Desktop is here to stay."
+  - q: "Why are the buttons grayed out when I open a model in the web?"
+    a: "Because the model opens in viewing mode. Mike explains that there is a toggle between viewing and editing, and you switch to editing in the upper right corner before you can make changes. He sees this as a safeguard, so you can explore a model without accidentally changing it. Microsoft Learn describes Viewing mode and Editing mode in Edit semantic models in the Power BI service."
+  - q: "Can I edit the same model in the web, in Desktop and with XMLA tools?"
+    a: "Yes, according to Emily. She says a core goal was letting people change a model in the web and still bring it back to Desktop, and that models edited through XMLA can also be opened and edited in the web. That lets you move between Desktop, third-party tools that use the XMLA endpoint, and the web on the same semantic model."
+  - q: "What is semantic model version history for?"
+    a: "Recovering from critical mistakes, such as an accidental table deletion when several people edit one model. Emily says you get five versions per semantic model, some captured automatically at big change moments such as publishing from Desktop, and you can also save versions manually. She says Git is the best solution for rich source control, and Mike recommends turning on Git integration before editing on the web."
+related:
+  - label: "Microsoft Learn: Edit semantic models in the Power BI service"
+    url: "https://learn.microsoft.com/power-bi/transform-model/service-edit-data-models"
+  - label: "Microsoft Learn: Use semantic model version history"
+    url: "https://learn.microsoft.com/power-bi/transform-model/service-semantic-model-version-history"
+  - label: "New Feature Semantic Bridge (Ep. 476)"
+    url: "/2025/11/14/new-feature-semantic-bridge-ep-476/"
 featuredImage: "./assets/featured.png"
 ---
 

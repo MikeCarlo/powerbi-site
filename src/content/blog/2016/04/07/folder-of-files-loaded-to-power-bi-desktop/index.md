@@ -1,5 +1,5 @@
 ---
-title: "Folder of Files Loaded to Power BI Desktop"
+title: "How to Load and Combine a Folder of Files in Power BI Desktop"
 date: "2016-04-07"
 authors:
   - "Mike Carlo"
@@ -11,6 +11,7 @@ tags:
   - "Power Query"
   - "Tutorial"
 excerpt: "Learn how to load multiple files from a folder into Power BI Desktop using the powerful automated data loading feature that will change how you work with data."
+metaDescription: "How to load a folder of files into Power BI Desktop: use Get Data and Folder, edit the query, combine the files, promote headers, and drop repeated headers."
 featuredImage: "./assets/featured.png"
 ---
 
@@ -18,6 +19,29 @@ Ok, I've got to be honest the first two tutorials ([Loading Excel Files](/2016/0
 
 When I first saw this feature in Power Query for excel I nearly had a conniption. My first thought is this is going to CHANGE EVERYTHING, and to be perfectly honest it has. My entire view of Excel and Power BI has been shaped by this simple but powerful idea: **Automated Data Loading**.
 
+## How do I load a folder of files into Power BI Desktop?
+
+**TL;DR.** In Power BI Desktop, select Get Data on the Home ribbon, choose Folder, and point it at the folder that holds your files. Select Edit to open the Query Editor, combine the files with the double down arrows in the Content column, use the first row as headers, and filter out the repeated header rows from the other files. Then select Close and Apply.
+
+### Where is the Folder option in Get Data?
+
+Select Get Data on the Home ribbon to open the Get Data window, then select the Folder icon in the menu and select Connect. A folder window opens where you choose the location of your files, and you select OK once the folder is selected. Microsoft Learn covers the same connector in [Folder](https://learn.microsoft.com/power-query/connectors/folder): select Folder, enter or browse to the folder path, and select OK.
+
+### Should I load the folder or edit the query first?
+
+This tutorial edits the query first. The window that lists the files in the folder normally lets you press Load and move forward, but here the query needs more work, so select Edit to modify the query before the data loads. That opens the Query Editor, where you can shape the incoming data before you visualize it.
+
+### How do I combine the files in the folder into one table?
+
+In the Query Editor, select the double down arrows in the Content column. The result is one view of the data from each of the files in the folder. Microsoft Learn describes the same step in [Combine files (binaries) in Power BI Desktop](https://learn.microsoft.com/power-bi/transform-model/desktop-combine-binaries): select Content and choose Home, Combine Files, or select the Combine Files icon next to Content.
+
+### How do I turn the first row into column headers?
+
+Select Use First Row as Headers on the Home ribbon. Each file in this tutorial has a header row, so after the files are combined the table holds several rows of headers. Promoting the first row turns it into the column names.
+
+### How do I remove the repeated header rows from the other files?
+
+Filter them out. Select the arrow on the ID column, choose Text Filters, select Does Not Equal, and enter ID. That adds a step that removes every row with ID in the ID column, which are the header rows from the other files. Then select Close and Apply to load the cleaned data into the data model.
 ## Why This Feature is Game-Changing
 
 In all my years as an engineer I would have to constantly copy and paste data from one excel file to another. Then perform some transformations just to produce a bar chart or a line graph, uggh. This is slow and boring. I was really good at being boring, and I felt like I was able to become quite ingenious by writing macros and automating parts of my data transformations. 

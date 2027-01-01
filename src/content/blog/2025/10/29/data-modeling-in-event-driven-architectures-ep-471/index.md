@@ -1,5 +1,5 @@
 ---
-title: "Data Modeling in Event Driven Architectures – Ep. 471"
+title: "How Does Data Modeling Change in Event-Driven Architectures? (Ep. 471)"
 date: "2025-10-29"
 authors:
   - "Mike Carlo"
@@ -17,6 +17,26 @@ tags:
   - "Copy Job"
   - "SSMS"
 excerpt: "Mike and Tommy explore how data modeling changes when your source data comes from event-driven systems rather than traditional transactional databases. They discuss the shift from state-based to event-based thinking and what it means for semantic models."
+metaDescription: "How does data modeling change in event-driven architectures? Guest Chris explains acting on data in motion, enriching events, and semantic models. Ep. 471."
+tldr: "Guest Chris from the Microsoft CAT team joins Mike and Tommy to explain event-driven architectures: acting on data in motion. He covers enriching events as they arrive, deferring star schema modeling, and semantic models on Eventhouse."
+faq:
+  - q: "What is an event-driven architecture?"
+    a: "An architecture built to act on data in the moment it is generated. Chris compares it to the hot path of a Lambda architecture, where data keeps arriving and is only powerful for a short window, such as 5, 15 or 20 minutes. He uses a car dashboard as an analogy: it shows your current speed as you drive, rather than reporting afterward how fast you went."
+  - q: "How does data modeling change with event-driven data?"
+    a: "The modeling can be deferred. Chris says the key focus in an event-driven architecture is consuming the data and keeping it in motion, enriching or contextualizing it as needed. Building the star schema for reports can come later, or be generated on the fly with a materialized view in Eventhouse, instead of going through a large modeling exercise up front."
+  - q: "Does event-driven always mean high-volume streaming like IoT?"
+    a: "No. Chris calls the always-streaming cases, such as manufacturing lines, Ferraris, and says slower cases are bicycles that are still valuable. Mike describes a file landing in a lakehouse as an event you can act on. Chris adds that a vendor dropping a file in Azure storage every couple of hours or once a day is a common use case."
+  - q: "Can semantic models work on top of streaming data?"
+    a: "Yes. Chris says you can absolutely use semantic models on top of streaming data, and how you implement it depends on the scenario. Options include DirectQuery on Eventhouse, or keeping a few days of data hot and moving the rest to a cold path store such as a lakehouse. He calls the semantic model the glue that brings these pieces together."
+  - q: "Should I use a star schema when DirectQuerying Eventhouse?"
+    a: "Not necessarily. Chris cautions that Kusto is a different engine and advises being careful with joins. When DirectQuerying a stream or hot data, he says you might skip the full modeling exercise and use one larger table to avoid joins, while noting there are trade-offs."
+related:
+  - label: "Microsoft Learn: Event-driven architecture style"
+    url: "https://learn.microsoft.com/azure/architecture/guide/architecture-styles/event-driven"
+  - label: "What Is Real-Time Intelligence? (Ep. 467)"
+    url: "/2025/10/15/what-is-real-time-intelligence-ep-467/"
+  - label: "Getting Started with Real-Time Intelligence (Ep. 472)"
+    url: "/2025/10/31/getting-started-with-real-time-intelligence-ep-472/"
 featuredImage: "./assets/featured.png"
 ---
 
