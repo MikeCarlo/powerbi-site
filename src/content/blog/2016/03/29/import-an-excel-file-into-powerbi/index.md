@@ -1,5 +1,5 @@
 ---
-title: "Import an Excel file into PowerBI"
+title: "How to Import an Excel File into Power BI Desktop"
 date: "2016-03-29"
 authors:
   - "Mike Carlo"
@@ -11,6 +11,7 @@ tags:
   - "Get Data"
   - "Tutorial"
 excerpt: "Learn how to load data from Excel into Power BI Desktop with this simple step-by-step tutorial covering the Get Data function and basic visualizations."
+metaDescription: "How to import an Excel file into Power BI Desktop: use Get Data, choose the Excel workbook, pick a sheet in the Navigator, load it, and build a first visual."
 featuredImage: "./assets/featured.png"
 ---
 
@@ -18,6 +19,29 @@ We are going to kick this blog off with a simple example of how to load data fro
 
 > **Note:** I'm a firm believer of always understanding your data. If you are receiving data files or extracts from an automated system or from an individual, trust me it will make a difference. So, make sure you understand the source of the data and how the structure of your data may change over time. For example, you may have a column that has both text values and number values; or the data may add additional columns in the future. Thus, the data load into Power BI Desktop (PBID) will need to be flexible.
 
+## How do I import an Excel file into Power BI?
+
+**TL;DR.** In Power BI Desktop, select Get Data on the Home ribbon, choose Excel, and connect to the workbook. In the Navigator, select the sheet you want, select Load, and the sheet lands in the data model. Then drag columns from the Fields pane onto the canvas to build a table or chart.
+
+### Where do I find the Excel connector in Power BI Desktop?
+
+Select Get Data on the Home ribbon. A menu opens with the sources Power BI can connect to, and Excel is the first item in the list. Select Excel, then select Connect in the lower right corner. Microsoft Learn covers the same steps in [Excel workbook connector](https://learn.microsoft.com/power-query/connectors/excel): select Excel Workbook, browse to the workbook, and select Open.
+
+### What does the Navigator show when I load an Excel file?
+
+The Navigator shows what is inside the workbook. In this tutorial the workbook has two sheets, and only Sheet1 is needed. Select Sheet1 and select Load, and the data from Sheet1 loads into the Power BI Desktop data model. The loaded table and its columns then appear in the Fields pane on the far right.
+
+### Where is my Excel data after it loads?
+
+Look in the Fields pane on the far right of Power BI Desktop. Expand the table with the triangle next to the table icon to see its columns. In this tutorial the sample sheet has three columns, two with numbers and one with text.
+
+### How do I build my first visual from the Excel data?
+
+Drag column names from the Fields pane onto the report canvas. This tutorial uses the Category and Sales columns to make a table, then switches that table to a bar chart by selecting a different visual in the Visualizations pane.
+
+### Does Power BI compress the Excel data it loads?
+
+Yes. The tutorial notes that Power BI Desktop loads the data into memory and compresses it at roughly a 4 to 1 ratio, so a 100 MB file takes about 25 MB in the saved Power BI file. That helps keep the file manageable when you load several data files.
 ## Sample Data in Excel
 
 Lets start off with some simple data in excel:

@@ -1,6 +1,7 @@
 ---
-title: "Building Date Table from Scratch"
+title: "How to Build a Dynamic Date Table in Power Query with M"
 excerpt: "Create a custom dynamic date table in Power BI Query Editor using M language. Build week-based selectors that automatically update when refreshed."
+metaDescription: "How to build a dynamic date table in Power Query with List.Dates in M, add week numbers and a Current Week to Last 4 Weeks selector, and use it in a slicer."
 date: "2016-08-31"
 authors: ["Mike Carlo"]
 categories:
@@ -11,6 +12,29 @@ featuredImage: "./assets/featured.png"
 
 Recently at work I've been working with a number of large data warehouses with time series data. Often when working on such data you need to incorporate a data calendar to compute date ranges. So, for this tutorial we will build a custom date table directly inside PowerBI.
 
+## How do I build a dynamic date table in Power Query?
+
+**TL;DR.** Create a blank query and use List.Dates in M to list the last 90 days from today, then convert the list to a table. Add a week number, conditional columns for Current Week through Last 4 Weeks, and unpivot them into a Selector column. A slicer on Selector then filters the dates, and the table updates on every refresh.
+
+### How do I create a list of dates with List.Dates in Power Query?
+
+Open Power BI, select Get Data on the Home ribbon, then Blank Query, and rename the query to Date List. Enter the formula in the formula bar. List.Dates takes a start date, a number of intervals, and the interval, so List.Dates(#date(2016,1,1), 10, #duration(1,0,0,0)) returns 10 dates starting January 1, 2016. See [List.Dates](https://learn.microsoft.com/powerquery-m/list-dates) on Microsoft Learn.
+
+### How do I make the date list update to today's date?
+
+Start the list from today with DateTime.Date(DateTime.FixedLocalNow()) and use a negative duration so the list goes back in time: List.Dates(DateTime.Date(DateTime.FixedLocalNow()), 90, #duration(-1,0,0,0)) returns the last 90 days. The DateTime.Date() wrapper is needed because FixedLocalNow returns a date and time, and List.Dates expects a date only.
+
+### How do I turn the list of dates into a table?
+
+Select the Transform ribbon and select To Table. The new step uses Table.FromList, and its first null parameter is the column name, so change it to {"Date"} to name the column Date.
+
+### How does the week selector work?
+
+A custom column calculates a Week Number, where the current week is 0. Conditional columns then label Current Week, Last Week, Last 2 Weeks, Last 3 Weeks and Last 4 Weeks. Unpivoting those columns and renaming the Value column to Selector gives one column that a slicer can use to filter the dates to a chosen period.
+
+### Why does my date show as a hierarchy in the table visual?
+
+When a Date column is used in a table visual, Power BI adds it as a date hierarchy by default. The tutorial says to change it from a Date Hierarchy to a standard Date so the visual works with this table. Microsoft Learn describes what a model date table needs in [Design guidance for date tables in Power BI Desktop](https://learn.microsoft.com/power-bi/guidance/model-date-tables).
 ## Creating the Initial Date List
 
 Start by opening up Power BI and clicking Get Data on the home ribbon, then select Blank Query. Like always make sure you start by renaming the query into something meaningful. Change the name of the Query to Date List. Next enter the following equation into the formula bar:

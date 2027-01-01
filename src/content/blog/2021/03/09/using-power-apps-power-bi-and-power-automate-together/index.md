@@ -1,7 +1,8 @@
 ---
-title: Using Power Apps, Power BI and Power Automate Together
+title: "Using Power Apps, Power BI and Power Automate Together: Write Back and Take Action"
 excerpt: Using Power Apps Power BI and Power Automate together can unleash huge benefits
   and enhance your solutions. Creating an end-user-centric dashboard and...
+metaDescription: "How Power Apps, Power BI and Power Automate work together: embed an app in a report to write back data, add comments, and trigger actions without leaving it."
 date: '2021-03-09'
 authors:
 - Mike Carlo
@@ -14,6 +15,29 @@ featuredImage: ./assets/featured.png
 
 Using Power Apps Power BI and Power Automate together can unleash huge benefits and enhance your solutions. Creating an end-user-centric dashboard and power app creates a simplified user experience. We will understand who will be visiting the reporting solution, the value they will receive from it, and take action through the actions below.  
 
+## How do Power Apps, Power BI and Power Automate work together?
+
+**TL;DR.** Power BI shows the data, and an embedded Power App lets people act on it in the same report: write back to the source, add comments, or start a Power Automate flow. Plan around who the end user is and what the data should help them do.
+
+### Can I edit or write back data from a Power BI report?
+
+Yes, with Power Apps. The post describes Power BI as natively read-only, so users can see their data but not change it. Embedding a Power App gives a way to modify that data, for example sales staff adjusting a forecast when they know a customer has gone out of business. Microsoft Learn walks through embedding an app in [Embed a Power Apps visual in a Power BI report](https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-powerapp).
+
+### What else can an embedded Power App do in a report?
+
+It can store extra information, such as comments saved to another database that other people see when they view the report, or send an email about the data filtered in the report. It can also start actions, such as alerting someone about a trend in a sales dashboard or kicking off a campaign from a marketing dashboard. The post calls Power Apps a shell to control and start these actions.
+
+### Can I see Power BI data inside a Power App?
+
+Yes. The integration works both ways: a Power App can be surfaced in a Power BI report, and Power BI data can be viewed inside a Power App, so business users can reach the information while they work in the app. The post also mentions starting Power Automate actions from Power BI data-driven alerts.
+
+### How should I plan a Power Apps and Power BI solution?
+
+Write down two things and keep them at the center of the build. First, who the end user is, including their role and technical ability. Second, the goal of surfacing the data and how it affects that audience. The post suggests keeping these visible, even on the Power App or dashboard, while testing.
+
+### Why embed a Power App in a Power BI report?
+
+To let people act at the moment they are reading the data. The post says combining Power BI, Power Apps and Power Automate reduces context switching, so users can update or respond to what they see without leaving the report and losing their train of thought.
 ## Use Cases for **Power Apps, Power BI** and Power Automate Integration
 
 There are countless opportunities to unify these tools and use them together. Here are a few common use cases that can have huge benefits.

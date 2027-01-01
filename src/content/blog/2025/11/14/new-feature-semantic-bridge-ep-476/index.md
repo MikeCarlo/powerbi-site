@@ -1,5 +1,5 @@
 ---
-title: "New Feature Semantic Bridge – Ep. 476"
+title: "What Is the Tabular Editor Semantic Bridge? Databricks to Power BI (Ep. 476)"
 date: "2025-11-14"
 authors:
   - "Mike Carlo"
@@ -17,6 +17,26 @@ tags:
   - "dbt"
   - "Analysis Services"
 excerpt: "Mike and Tommy explore the concept of a 'semantic bridge'—connecting semantic layers across platforms like Power BI, Databricks, Snowflake, and dbt. They compare approaches to semantic modeling across the industry and discuss what it means for cross-platform analytics."
+metaDescription: "What is the semantic bridge? Tabular Editor guest Greg explains its MVP that translates Databricks metric views into Power BI tabular models. Ep. 476."
+tldr: "Guest Greg from Tabular Editor introduces the semantic bridge, an MVP that translates Databricks metric views into Power BI tabular models. He explains how facts, dimensions and measures map across semantic layers, and what the MVP does not yet sync."
+faq:
+  - q: "What is the semantic bridge?"
+    a: "A Tabular Editor feature, shown as an MVP in this episode, that bridges semantic layers stored in different formats. Greg says Databricks, Snowflake and Microsoft all have semantic layers that define reusable business metrics but are not intercompatible. The goal is to take definitions in one format and bridge the gap to another, so the business definitions can be used where report builders work."
+  - q: "What can the semantic bridge MVP do today?"
+    a: "It translates a Databricks metric view, a semantic model defined in YAML, into a tabular model for Power BI or Analysis Services using Tabular Editor. Greg says you provide the metric view YAML, the Databricks host name and the database path. The MVP creates a fact table, dimension tables from the metric view joins, relationships, fields and measures, with import partitions that point at the Databricks source."
+  - q: "Does the semantic bridge keep the Power BI model in sync with Databricks?"
+    a: "Not in the MVP as described. Greg says the result is two artifacts that are logically linked but have no physical link, so a change to the metric view does not immediately show up in the semantic model. Mike raises the same concern about updating the metrics view without the change being reflected automatically."
+  - q: "Can the semantic bridge translate every SQL measure into DAX?"
+    a: "No. Greg says translating every instance of SQL into DAX is a hard problem, but basic aggregations flow through and get a DAX expression written for them in the MVP. He mentions a possible future idea of using an LLM to work out the DAX for more complex SQL snippets, without committing to it."
+  - q: "Will the semantic bridge support platforms other than Databricks?"
+    a: "That is the plan Greg describes. He says the MVP targets Databricks to tabular, but the infrastructure was built to target any semantic layer, using an abstract dimensional model as an intermediate representation for translations. He expects richer functionality over time, driven by the needs of end users and customers."
+related:
+  - label: "Microsoft Learn: External tools in Power BI Desktop (Tabular Editor)"
+    url: "https://learn.microsoft.com/power-bi/transform-model/desktop-external-tools"
+  - label: "Microsoft Learn: Introduction to semantic models across workspaces"
+    url: "https://learn.microsoft.com/power-bi/connect-data/service-datasets-across-workspaces"
+  - label: "Semantic Modeling on the Web (Ep. 483)"
+    url: "/2025/12/10/semantic-modeling-on-the-web-ep-483/"
 featuredImage: "./assets/featured.png"
 ---
 
